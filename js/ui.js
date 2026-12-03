@@ -21,6 +21,8 @@ export function crearTarjeta(juego, generos){
     const duracion = document.createElement("p");
     duracion.textContent = juego.duracionTexto;
 
+    const precio = crearElemento("p", juego.precio.toFixed(2) + " €");
+
     const listaGeneros = document.createElement("p");
     listaGeneros.textContent = nombresGeneros(juego, generos);
 
@@ -31,6 +33,7 @@ export function crearTarjeta(juego, generos){
     articulo.appendChild(titulo);
     articulo.appendChild(valoracion);
     articulo.appendChild(duracion);
+    articulo.appendChild(precio);
     articulo.appendChild(listaGeneros);
     articulo.appendChild(enlace);
     li.appendChild(articulo);
@@ -40,6 +43,7 @@ export function crearTarjeta(juego, generos){
 
 export function pintarListado(listaJuegos, generos){
     const lista = document.querySelector("#listado-juegos");
+    lista.textContent = "";
 
     for (const juego of listaJuegos) {
         lista.appendChild(crearTarjeta(juego, generos));
@@ -479,4 +483,15 @@ export function rellenarContacto(){
     if (email){
         formulario.elements.email.value = email;
     }
+}
+
+export function iniciarFiltro(idFormulario, alCambiar){
+    const formulario = document.querySelector("#"+idFormulario)
+    if (!formulario){
+        return;
+    }
+
+    formulario.addEventListener("change", () => {
+    alCambiar(formulario.elements.tiempo.value);
+    });
 }

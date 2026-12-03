@@ -1,4 +1,4 @@
-# Órbita 3: maquetación de [nombre de tu aplicación]
+# Órbita 3: maquetación de PlayNext
 
 ## Enlaces
 

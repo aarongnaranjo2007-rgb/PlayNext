@@ -1,108 +1,43 @@
-* {
-    box-sizing: border-box;
+// PlayNext · hoja principal
+// Compila todo en un solo css/main.css (npm run sass).
+// Arquitectura ITCSS: cada capa va de lo más general a lo más concreto.
+// @layer garantiza ese orden en el navegador: una capa posterior gana
+// siempre a una anterior, sin depender de la especificidad ni de !important.
+
+@use "sass:meta";
+
+@layer settings, generic, elements, objects, components, utilities;
+
+// Settings: tokens (propiedades personalizadas) sacados de Figma.
+@layer settings {
+  @include meta.load-css("settings/tokens");
 }
 
-body {
-    margin: 0;
-    font-family: system-ui, sans-serif;
-    line-height: 1.5;
-    color: #0f172a;
-    background: #f8fafc;
+// Tools: mixins y funciones. No generan CSS por sí solos;
+// cada parcial que los necesite los importa con @use.
+
+// Generic: reset, el punto de partida igual en todos los navegadores.
+@layer generic {
+  @include meta.load-css("generic/reset");
 }
 
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 16px 24px;
-    background: #ffffff;
-    border-bottom: 1px solid #e2e8f0;
-
-    a {
-        color: #4f46e5;
-        font-weight: 700;
-        text-decoration: none;
-    }
-
-    ul {
-        display: flex;
-        align-items: center;
-        gap: 24px;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-    }
+// Elements: estilo propio de las etiquetas HTML, sin clases.
+@layer elements {
+  @include meta.load-css("elements/base");
 }
 
-main {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 24px;
+// Objects: solo colocan cosas y reparten espacio (sin color ni bordes).
+@layer objects {
+  @include meta.load-css("objects/container");
+  @include meta.load-css("objects/stack");
+  @include meta.load-css("objects/grid");
 }
 
-#listado-juegos {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 16px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-
-    article {
-        padding: 16px;
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 12px;
-    }
+// Components: una pieza de la interfaz por parcial, con su nombre de Figma.
+@layer components {
 }
 
-#ficha {
-    max-width: 700px;
-}
-
-dialog {
-    max-width: 560px;
-    padding: 24px;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-}
-
-form {
-    ul {
-        padding: 0;
-        list-style: none;
-    }
-
-    li {
-        margin-bottom: 16px;
-    }
-
-    label {
-        display: block;
-    }
-
-    input[type="checkbox"] + label {
-        display: inline;
-    }
-
-    span[id^="error-"] {
-        display: block;
-        color: #b91c1c;
-        font-size: 0.9rem;
-    }
-
-    [aria-invalid="true"] {
-        border: 2px solid #b91c1c;
-    }
-}
-
-#lista-usuarios,
-#lista-mensajes {
-    padding: 0;
-    list-style: none;
-
-    li {
-        padding: 12px 0;
-        border-bottom: 1px solid #e2e8f0;
-    }
+// Utilities: clases de una sola responsabilidad.
+@layer utilities {
+  @include meta.load-css("utilities/visually-hidden");
 }

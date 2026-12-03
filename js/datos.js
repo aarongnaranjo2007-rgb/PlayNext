@@ -307,7 +307,83 @@ export const juegos = [
             "Ocupa 20 GB en disco."
         ],
         portada: "img/divinity-original-sin-2.jpg"
+    },
+    {
+        id: "pou-3",
+        titulo: "Pou 3: El nuevo juego",
+        generoIds: ["accion", "cooperativo"],
+        plataformas: ["xbox"],
+        duracion: "larga",
+        jugadoresMin: 1,
+        jugadoresMax: 3,
+        modalidad: ["solo", "grupo"],
+        valoracion: 4.8,
+        precio: 49.99,
+        tienda: "Xbox",
+        duracionTexto: "~30 min / partida",
+        sinopsis: "Únete a las fuerzas de Pous y lucha por la libertad a través de una desayuno elegante en este frenético derivo cooperativo en primera persona. Misiones dinámicas diseñadas para partidas de 30 a 45 minutos.",
+        plataformaTexto: "Xbox",
+        compatibilidad: "Mando completo / Verificado en Steam Deck",
+        modos: "Cooperativo Online",
+        espacio: "100 GB",
+        requisitos: [
+            "Requiere conexión a Internet constante y cuenta de Xbox en PC",
+            "Juego online en xbox y consola.",
+            "Matchmaking rápido adaptado a partidas casuales o coordinadas."
+        ],
+        portada: "img/portada-pou.jpg"
+    },
+    {
+        id: "pokemon-blanco",
+        titulo: "Pokemon Blanco: Teselia",
+        generoIds: ["accion", "roguelike"],
+        plataformas: ["pc", "playstation", "xbox"],
+        duracion: "corta",
+        jugadoresMin: 1,
+        jugadoresMax: 1,
+        modalidad: ["solo"],
+        valoracion: 4.8,
+        precio: 31.99,
+        tienda: "Steam",
+        duracionTexto: "~1 h / por dia",
+        sinopsis: "Se el campeón de Teselia con las armas y los poderes de los pokemons de alli. Cada dia te hace avanzar la historia.",
+        plataformaTexto: "PC, PlayStation, Xbox",
+        compatibilidad: "Mando completo",
+        modos: "Un jugador",
+        espacio: "15 GB",
+        requisitos: [
+            "Se juega en solitario.",
+            "Cada dia desbloquea mejores pokemons.",
+            "Ocupa 15GB de espacio."
+        ],
+        portada: "img/pokemon.jpg"
+    },
+    {
+        id: "inazuma",
+        titulo: "Inazuma Eleven",
+        generoIds: ["accion", "cooperativo"],
+        plataformas: ["pc"],
+        duracion: "media",
+        jugadoresMin: 1,
+        jugadoresMax: 1,
+        modalidad: ["solo"],
+        valoracion: 3.7,
+        precio: 10.5,
+        tienda: "Steam",
+        duracionTexto: "~2 h / dia",
+        sinopsis: "Ganar partidos y los rivales de los jugadores se haran buenos de ellos. Cada dia te hace avanzar la historia y partidos mas dificiles.",
+        plataformaTexto: "PC",
+        compatibilidad: "Mando completo",
+        modos: "Un jugador",
+        espacio: "20 GB",
+        requisitos: [
+            "Se juega en solitario.",
+            "Cada dia desbloquea mejores futbolistas.",
+            "Ocupa 20GB de espacio."
+        ],
+        portada: "img/inazuma.jpg"
     }
+
 ];
 
 export const motivos = {

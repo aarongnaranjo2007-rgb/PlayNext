@@ -3,7 +3,7 @@ import { crear, obtenerTodos, obtenerPorId, actualizar, borrar } from "./almacen
 import { pintarListado, pintarContador, hayListado, hayFicha, pintarFicha, iniciarModal,
     iniciarFormulario, leerUsuario, pintarUsuarios, iniciarCancelar,
     iniciarLista, confirmarBorrado, rellenarUsuario, vaciarSiEditando, iniciarContador,
-    leerMensaje, pintarMensajes, recordarContacto, rellenarContacto } from "./ui.js";
+    leerMensaje, pintarMensajes, recordarContacto, rellenarContacto, iniciarFiltro } from "./ui.js";
 import { reglasRegistro, reglasContacto } from "./validacion.js";
 
 iniciarModal();
@@ -49,11 +49,23 @@ iniciarLista("lista-mensajes", (accion, id) => {
 pintarMensajes(obtenerTodos("mensajes"), motivos);
 
 if (hayListado()) {
-    pintarListado(juegos, generos);
-    pintarContador(juegos.length);
+    const mostrarJuegos = tiempo => {
+        const visibles = [];
+        for (const juego of juegos){
+            if (tiempo === "cualquiera" || juego.duracion === tiempo){
+                visibles.push(juego);
+            }
+        }
+        pintarListado(visibles, generos);
+        pintarContador(visibles.length);
+    };
+
+    mostrarJuegos("cualquiera");
+    iniciarFiltro("filtro", mostrarJuegos);
 } else if (hayFicha()) {
     const id = location.search.slice(4);
     const juego = juegos.find(j => j.id === id);
     pintarFicha(juego, generos);
 }
+
 

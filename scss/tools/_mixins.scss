@@ -1,0 +1,9 @@
+@use "../settings/breakpoints" as *;
+
+// from($bp): media query "desde este ancho hacia arriba" (mobile first).
+// Uso: @include from($bp-md) { ... }
+@mixin from($bp) {
+  @media (width >= $bp) {
+    @content;
+  }
+}
