@@ -3,7 +3,7 @@ import { crear, obtenerTodos, obtenerPorId, actualizar, borrar } from "./almacen
 import { pintarListado, pintarContador, hayListado, hayFicha, pintarFicha, iniciarModal,
     iniciarFormulario, leerUsuario, pintarUsuarios, iniciarCancelar,
     iniciarLista, confirmarBorrado, rellenarUsuario, vaciarSiEditando, iniciarContador,
-    leerMensaje, pintarMensajes, recordarContacto, rellenarContacto, iniciarFiltro } from "./ui.js";
+    leerMensaje, pintarMensajes, recordarContacto, rellenarContacto, iniciarFiltro, pintarParecidos } from "./ui.js";
 import { reglasRegistro, reglasContacto } from "./validacion.js";
 
 iniciarModal();
@@ -66,6 +66,7 @@ if (hayListado()) {
     const id = location.search.slice(4);
     const juego = juegos.find(j => j.id === id);
     pintarFicha(juego, generos);
+    pintarParecidos(juego,juegos,generos);
 }
 
 

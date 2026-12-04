@@ -90,7 +90,7 @@ export function pintarFicha(juego, generos){
     sinopsis.textContent = juego.sinopsis;
 
     const precio = document.createElement("p");
-    precio.textContent = juego.precio + " € en " + juego.tienda;
+    precio.textContent = juego.precio.toFixed(2) + " € en " + juego.tienda;
 
     const tecnicos = document.createElement("h2");
     tecnicos.textContent = "Datos técnicos";
@@ -494,4 +494,29 @@ export function iniciarFiltro(idFormulario, alCambiar){
     formulario.addEventListener("change", () => {
     alCambiar(formulario.elements.tiempo.value);
     });
+
+
+}
+function comparteGenero(juego, otro){
+    const comparten = juego.generoIds.filter(id => otro.generoIds.includes(id));
+    return comparten.length > 0;
+}
+
+export function pintarParecidos(juego, juegos, generos){
+    const lista = document.querySelector("#lista-parecidos");
+    lista.textContent = "";
+
+    if (!juego){
+        return;
+    }
+
+    const parecidos = juegos.filter(otro => otro.id !== juego.id && comparteGenero(juego, otro));
+
+    if (parecidos.length === 0){
+        lista.appendChild(crearElemento("li", "No hay juegos parecidos."));
+    }else{
+        for (const parecido of parecidos){
+            lista.appendChild(crearTarjeta(parecido, generos));
+        }
+    }
 }
