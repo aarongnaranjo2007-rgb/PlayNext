@@ -1,4 +1,3 @@
-import { juegos, generos, motivos } from "./datos.js";
 import {
   crear,
   obtenerTodos,
@@ -42,32 +41,67 @@ rellenarContacto();
 
 iniciarContador("mensaje", "contador-mensaje");
 
-iniciarFormulario("form-registro", reglasRegistro, (formulario) => {
+iniciarFormulario("form-registro", reglasRegistro, async (formulario) => {
+  const aviso = document.querySelector("#error-guardar-usuario");
+  aviso.textContent = "";
   const usuario = leerUsuario(formulario);
-  if (usuario.id) {
-    actualizar("usuarios", usuario.id, usuario);
-  } else {
-    crear("usuarios", usuario);
+  try {
+    if (usuario.id) {
+      await actualizar("usuarios", usuario.id, usuario);
+    } else {
+      await crear("usuarios", usuario);
+    }
+    cargarUsuarios();
+    return true;
+  } catch {
+    aviso.textContent = "No se ha podido guardar el usuario. Inténtalo más tarde.";
+    return false;
   }
-  pintarUsuarios(obtenerTodos("usuarios"));
 });
 
 iniciarCancelar("form-registro", "cancelar");
 
-iniciarLista("lista-usuarios", (accion, id) => {
+iniciarLista("lista-usuarios", async (accion, id) => {
+  const estado = document.querySelector("#estado-usuarios");
   if (accion === "editar") {
-    rellenarUsuario(obtenerPorId("usuarios", id));
+    try {
+      const usuario = await obtenerPorId("usuarios", id);
+      rellenarUsuario(usuario);
+    } catch {
+      estado.textContent = "No se ha podido cargar el usuario. Inténtalo más tarde.";
+    }
   }
   if (
     accion === "borrar" &&
     confirmarBorrado("¿Seguro que quieres borrar este usuario?")
   ) {
-    borrar("usuarios", id);
-    vaciarSiEditando("form-registro", id);
-    pintarUsuarios(obtenerTodos("usuarios"));
+    try {
+      await borrar("usuarios", id);
+      vaciarSiEditando("form-registro", id);
+      cargarUsuarios();
+    } catch {
+      estado.textContent = "No se ha podido borrar el usuario. Inténtalo más tarde.";
+    }
   }
 });
-pintarUsuarios(obtenerTodos("usuarios"));
+
+async function cargarUsuarios() {
+  const estado = document.querySelector("#estado-usuarios");
+  if (!estado) {
+    return;
+  }
+
+  estado.textContent = "Cargando usuarios…";
+  try {
+    const usuarios = await obtenerTodos("usuarios");
+    pintarUsuarios(usuarios);
+    estado.textContent = "";
+  } catch {
+    estado.textContent = "No se ha podido conectar con el servidor. Inténtalo más tarde.";
+  }
+}
+cargarUsuarios();
+
 iniciarLista("lista-mensajes", (accion, id) => {
   if (
     accion === "borrar" &&
@@ -77,7 +111,6 @@ iniciarLista("lista-mensajes", (accion, id) => {
     pintarMensajes(obtenerTodos("mensajes"), motivos);
   }
 });
-pintarMensajes(obtenerTodos("mensajes"), motivos);
 
 if (hayListado()) {
   const mostrarJuegos = (tiempo) => {

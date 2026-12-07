@@ -269,11 +269,13 @@ export function iniciarFormulario(idFormulario, reglas, alEnviar) {
 
   activarValidacion(formulario, reglas);
 
-  formulario.addEventListener("submit", (evento) => {
+  formulario.addEventListener("submit", async (evento) => {
     evento.preventDefault();
     if (validarFormulario(formulario, reglas)) {
-      alEnviar(formulario);
-      vaciarFormulario(formulario);
+      const guardado = await alEnviar(formulario);
+      if (guardado) {
+        vaciarFormulario(formulario);
+      }
     }
   });
 }
