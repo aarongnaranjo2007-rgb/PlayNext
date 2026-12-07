@@ -1,58 +1,69 @@
 const URL_API = "http://localhost:3000";
 
-export async function obtenerTodos(coleccion, parametros){
-    let url = URL_API + "/" + coleccion;
-    if (parametros) {
-        url += "?" + parametros.toString();
-    }
+export async function obtenerTodos(coleccion, parametros) {
+  let url = URL_API + "/" + coleccion;
+  if (parametros) {
+    url += "?" + parametros.toString();
+  }
 
-    const respuesta = await fetch(url, { method: "GET" });
-    if (!respuesta.ok) {
-        throw new Error("Error " + respuesta.status + " al cargar " + coleccion);
-    }
-    return respuesta.json();
-}
-export async function obtenerPorId(coleccion, id){
-    const respuesta = await fetch(URL_API + "/" + coleccion + "/" + id, {method: "GET"});
-    if (respuesta.status === 404) {
-        return null;
-    }
-    if (!respuesta.ok) {
-        throw new Error("Error " + respuesta.status + " al cargar " + coleccion + "/" + id);
-    }
-    return respuesta.json();
+  const respuesta = await fetch(url, { method: "GET" });
+  if (!respuesta.ok) {
+    throw new Error("Error " + respuesta.status + " al cargar " + coleccion);
+  }
+  return respuesta.json();
 }
 
-export async function crear(coleccion, dato){
-    const nuevo = { ...dato };
-    delete nuevo.id;
-
-    const respuesta = await fetch(URL_API + "/" + coleccion, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(nuevo)
-    });
-    if (!respuesta.ok) {
-        throw new Error("Error " + respuesta.status + " al crear en " + coleccion);
-    }
-    return respuesta.json();
+export async function obtenerPorId(coleccion, id) {
+  const respuesta = await fetch(URL_API + "/" + coleccion + "/" + id, {
+    method: "GET",
+  });
+  if (respuesta.status === 404) {
+    return null;
+  }
+  if (!respuesta.ok) {
+    throw new Error(
+      "Error " + respuesta.status + " al cargar " + coleccion + "/" + id,
+    );
+  }
+  return respuesta.json();
 }
 
-export async function actualizar(coleccion, id, dato){
-    const respuesta = await fetch(URL_API + "/" + coleccion + "/" + id, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(dato)
-    });
-    if (!respuesta.ok) {
-        throw new Error("Error " + respuesta.status + " al actualizar " + coleccion + "/" + id);
-    }
-    return respuesta.json();
+export async function crear(coleccion, dato) {
+  const nuevo = { ...dato };
+  delete nuevo.id;
+
+  const respuesta = await fetch(URL_API + "/" + coleccion, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(nuevo),
+  });
+  if (!respuesta.ok) {
+    throw new Error("Error " + respuesta.status + " al crear en " + coleccion);
+  }
+  return respuesta.json();
 }
 
-export async function borrar(coleccion, id){
-    const respuesta = await fetch(URL_API + "/" + coleccion + "/" + id, { method: "DELETE" });
-    if (!respuesta.ok) {
-        throw new Error("Error " + respuesta.status + " al borrar " + coleccion + "/" + id);
-    }
+export async function actualizar(coleccion, id, dato) {
+  const respuesta = await fetch(URL_API + "/" + coleccion + "/" + id, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(dato),
+  });
+  if (!respuesta.ok) {
+    throw new Error(
+      "Error " + respuesta.status + " al actualizar " + coleccion + "/" + id,
+    );
+  }
+  return respuesta.json();
+}
+
+export async function borrar(coleccion, id) {
+  const respuesta = await fetch(URL_API + "/" + coleccion + "/" + id, {
+    method: "DELETE",
+  });
+  if (!respuesta.ok) {
+    throw new Error(
+      "Error " + respuesta.status + " al borrar " + coleccion + "/" + id,
+    );
+  }
 }
