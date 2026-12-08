@@ -508,8 +508,17 @@ export function iniciarFiltro(idFormulario, alCambiar) {
     return;
   }
 
-  formulario.addEventListener("change", () => {
-    alCambiar(formulario.elements.tiempo.value);
+  const avisar = () => {
+    alCambiar({
+      texto: formulario.elements.busqueda.value.trim(),
+      tiempo: formulario.elements.tiempo.value,
+      orden: formulario.elements.orden.value,
+    });
+  };
+
+  formulario.addEventListener("input", avisar);
+  formulario.addEventListener("reset", () => {
+    setTimeout(avisar, 0);
   });
 }
 

@@ -150,13 +150,18 @@ async function cargarMensajes() {
 }
 cargarMensajes();
 
-async function cargarCatalogo(tiempo) {
+async function cargarCatalogo(filtros) {
   const estado = document.querySelector("#estado-juegos");
   estado.textContent = "Cargando catálogo...";
   const parametros = new URLSearchParams();
-  if (tiempo !== "cualquiera") {
-    parametros.set("duracion", tiempo);
+  if (filtros.texto) {
+    parametros.set("q", filtros.texto);
   }
+  if (filtros.tiempo !== "cualquiera") {
+    parametros.set("duracion", filtros.tiempo);
+  }
+  parametros.set("_sort", filtros.orden);
+  parametros.set("_order", filtros.orden === "valoracion" ? "desc" : "asc");
 
   try {
     const juegos = await obtenerTodos("juegos", parametros);
@@ -203,7 +208,7 @@ async function cargarAyuda() {
 }
 
 if (hayListado()) {
-  cargarCatalogo("cualquiera");
+  cargarCatalogo({ texto: "", tiempo: "cualquiera", orden: "valoracion" });
   iniciarFiltro("filtro", cargarCatalogo);
 } else if (hayFicha()) {
   cargarFicha();
