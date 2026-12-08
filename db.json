@@ -558,6 +558,14 @@
       "nombre": "Otro"
     }
   ],
-  "usuarios": [],
+  "usuarios": [
+    {
+      "id": 1, 
+      "usuario": "alex", 
+      "correo": "alex@ejemplo.com", 
+      "nacimiento": "2004-03-12", 
+      "acepto": true 
+    }
+  ],
   "mensajes": []
 }
