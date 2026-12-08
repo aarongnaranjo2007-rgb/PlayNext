@@ -67,3 +67,11 @@ export async function borrar(coleccion, id) {
     );
   }
 }
+
+export async function obtenerTexto(ruta) {
+  const respuesta = await fetch(ruta, { method: "GET" });
+  if (!respuesta.ok) {
+    throw new Error("Error " + respuesta.status + " al cargar " + ruta);
+  }
+  return respuesta.text();
+}

@@ -152,7 +152,7 @@ function crearElemento(etiqueta, texto) {
   return elemento;
 }
 
-export function iniciarModal() {
+export function iniciarModal(alAbrir) {
   const dialogo = document.createElement("dialog");
 
   const titulo = crearElemento("h2", "Sobre PlayNext");
@@ -166,16 +166,10 @@ export function iniciarModal() {
     "Una herramienta pensada para eliminar la indecisión al elegir videojuego, tanto si juegas en solitario como si buscas plan con amigos.",
   );
 
-  const comoFunciona = crearElemento("h3", "¿Cómo funciona el recomendador?");
-  const puntos = [
-    "Filtrado rápido: encuentra juegos según tiempo, modo, plataforma y género.",
-    "Datos locales: de momento trabaja con un catálogo propio de juegos de ejemplo.",
-    "Recomendaciones directas: sin cuentas obligatorias ni pasos innecesarios.",
-  ];
-  const lista = document.createElement("ul");
-  for (const punto of puntos) {
-    lista.appendChild(crearElemento("li", punto));
-  }
+  const comoUsar = crearElemento("h3", "Cómo usar PlayNext");
+  const ayuda = crearElemento("p", "");
+  ayuda.id = "ayuda-texto";
+  ayuda.style.whiteSpace = "pre-line";
 
   const entendido = crearElemento("button", "Entendido");
   entendido.type = "button";
@@ -184,13 +178,16 @@ export function iniciarModal() {
   dialogo.appendChild(cerrar);
   dialogo.appendChild(queEs);
   dialogo.appendChild(queEsTexto);
-  dialogo.appendChild(comoFunciona);
-  dialogo.appendChild(lista);
+  dialogo.appendChild(comoUsar);
+  dialogo.appendChild(ayuda);
   dialogo.appendChild(entendido);
   document.body.appendChild(dialogo);
 
   const abrir = document.querySelector("header button");
-  abrir.addEventListener("click", () => dialogo.showModal());
+  abrir.addEventListener("click", () => {
+    dialogo.showModal();
+    alAbrir();
+  });
   cerrar.addEventListener("click", () => dialogo.close());
   entendido.addEventListener("click", () => dialogo.close());
 }

@@ -1,0 +1,11 @@
+PlayNext te ayuda a elegir a qué videojuego jugar, solo o con amigos.
+
+Catálogo: explora los juegos en tarjetas. Puedes buscar por texto, filtrar por el tiempo que tienes y ordenar por valoración o por título. Los criterios se aplican en el servidor y el listado se actualiza al momento.
+
+Ficha del juego: pulsa "Ver detalles" en una tarjeta para ver su sinopsis, precio, jugadores, plataforma y requisitos, además de otros juegos parecidos por género.
+
+Registro y acceso: crea tu usuario en Registro. Para entrar solo hacen falta tu nombre de usuario y tu correo; no se pide contraseña. Con la sesión iniciada puedes editar y borrar usuarios.
+
+Contacto: envía una propuesta de juego o una sugerencia. Tu nombre y tu correo se recuerdan para la próxima vez.
+
+Los datos de los juegos son de ejemplo y no son oficiales.

@@ -4,6 +4,7 @@ import {
   obtenerPorId,
   actualizar,
   borrar,
+  obtenerTexto,
 } from "./almacen.js";
 import {
   pintarListado,
@@ -30,7 +31,7 @@ import {
 } from "./ui.js";
 import { reglasRegistro, reglasContacto } from "./validacion.js";
 
-iniciarModal();
+iniciarModal(cargarAyuda);
 
 iniciarFormulario("form-contacto", reglasContacto, async (formulario) => {
   const aviso = document.querySelector("#error-guardar-mensaje");
@@ -188,6 +189,16 @@ async function cargarFicha() {
   } catch {
     estado.textContent =
       "No se ha podido conectar con el servidor. Inténtalo más tarde.";
+  }
+}
+
+async function cargarAyuda() {
+  const ayuda = document.querySelector("#ayuda-texto");
+  ayuda.textContent = "Cargando ayuda…";
+  try {
+    ayuda.textContent = await obtenerTexto("ayuda.txt");
+  } catch {
+    ayuda.textContent = "No se ha podido cargar la ayuda. Inténtalo más tarde.";
   }
 }
 
