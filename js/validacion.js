@@ -3,9 +3,12 @@ const EDAD_MINIMA = 14;
 export const reglasRegistro = {
   usuario: (campos) => validarNombre(campos.usuario.value),
   correo: (campos) => validarEmail(campos.correo.value),
-  password: (campos) => validarPassword(campos.password.value),
+  password: (campos) =>
+    campos.id.value ? null : validarPassword(campos.password.value),
   repetir: (campos) =>
-    validarRepetirPassword(campos.repetir.value, campos.password.value),
+    campos.id.value
+      ? null
+      : validarRepetirPassword(campos.repetir.value, campos.password.value),
   nacimiento: (campos) => validarFechaNacimiento(campos.nacimiento.value),
   acepto: (campos) => validarAceptar(campos.acepto.checked),
 };

@@ -288,7 +288,19 @@ export function leerUsuario(formulario) {
   };
 }
 
+function ponerModoEdicion(formulario, editando) {
+  const campos = formulario.elements;
+  if (!campos.password) {
+    return;
+  }
+  for (const campo of [campos.password, campos.repetir]) {
+    campo.required = !editando;
+    campo.closest("li").hidden = editando;
+  }
+}
+
 function vaciarFormulario(formulario) {
+  ponerModoEdicion(formulario, false);
   formulario.reset();
   if (formulario.elements.id) {
     formulario.elements.id.value = "";
@@ -299,7 +311,7 @@ function vaciarFormulario(formulario) {
   }
 }
 
-export function pintarUsuarios(usuarios) {
+export function pintarUsuarios(usuarios, idSesion) {
   const lista = document.querySelector("#lista-usuarios");
   if (!lista) {
     return;
@@ -321,19 +333,22 @@ export function pintarUsuarios(usuarios) {
       usuario.usuario + " · " + usuario.correo + " · " + usuario.nacimiento,
     );
 
-    const editar = crearElemento("button", "Editar");
-    editar.type = "button";
-    editar.dataset.accion = "editar";
-    editar.dataset.id = usuario.id;
-
-    const borrar = crearElemento("button", "Borrar");
-    borrar.type = "button";
-    borrar.dataset.accion = "borrar";
-    borrar.dataset.id = usuario.id;
-
     item.appendChild(datos);
-    item.appendChild(editar);
-    item.appendChild(borrar);
+
+    if (String(usuario.id) === String(idSesion)) {
+      const editar = crearElemento("button", "Editar");
+      editar.type = "button";
+      editar.dataset.accion = "editar";
+      editar.dataset.id = usuario.id;
+
+      const borrar = crearElemento("button", "Borrar");
+      borrar.type = "button";
+      borrar.dataset.accion = "borrar";
+      borrar.dataset.id = usuario.id;
+
+      item.appendChild(editar);
+      item.appendChild(borrar);
+    }
     lista.appendChild(item);
   }
 }
@@ -380,6 +395,7 @@ export function rellenarUsuario(usuario) {
   const formulario = document.querySelector("#form-registro");
   const campos = formulario.elements;
 
+  ponerModoEdicion(formulario, true);
   campos.id.value = usuario.id;
   campos.usuario.value = usuario.usuario;
   campos.correo.value = usuario.correo;
@@ -546,4 +562,28 @@ export function pintarParecidos(juego, juegos, generos) {
       lista.appendChild(crearTarjeta(parecido, generos));
     }
   }
+}
+
+export function pintarSesion(sesion, alCerrar) {
+  const enlace = document.querySelector('nav a[href="acceso.html"]');
+  if (!enlace) {
+    return;
+  }
+  const elemento = enlace.parentElement;
+  elemento.textContent = "";
+
+  if (sesion === null) {
+    elemento.appendChild(enlace);
+    return;
+  }
+
+  const saludo = document.createElement("span");
+  saludo.textContent = "Hola, " + sesion.usuario + " ";
+
+  const boton = document.createElement("button");
+  boton.type = "button";
+  boton.textContent = "Cerrar sesión";
+  boton.addEventListener("click", alCerrar);
+
+  elemento.append(saludo, boton);
 }

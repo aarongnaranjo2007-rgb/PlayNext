@@ -4,7 +4,7 @@ Catálogo: explora los juegos en tarjetas. Puedes buscar por texto, filtrar por 
 
 Ficha del juego: pulsa "Ver detalles" en una tarjeta para ver su sinopsis, precio, jugadores, plataforma y requisitos, además de otros juegos parecidos por género.
 
-Registro y acceso: crea tu usuario en Registro. Para entrar solo hacen falta tu nombre de usuario y tu correo; no se pide contraseña. Con la sesión iniciada puedes editar y borrar usuarios.
+Registro y acceso: crea tu usuario en Registro. Para entrar solo hacen falta tu nombre de usuario y tu correo; no se pide contraseña. Con la sesión iniciada puedes editar o borrar tu propio usuario.
 
 Contacto: envía una propuesta de juego o una sugerencia. Tu nombre y tu correo se recuerdan para la próxima vez.
 

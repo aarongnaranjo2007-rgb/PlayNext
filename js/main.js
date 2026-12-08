@@ -20,7 +20,6 @@ import {
   iniciarLista,
   confirmarBorrado,
   rellenarUsuario,
-  vaciarSiEditando,
   iniciarContador,
   leerMensaje,
   pintarMensajes,
@@ -28,8 +27,9 @@ import {
   rellenarContacto,
   iniciarFiltro,
   pintarParecidos,
+  pintarSesion,
 } from "./ui.js";
-import { reglasRegistro, reglasContacto } from "./validacion.js";
+import { reglasRegistro, reglasContacto, reglasAcceso } from "./validacion.js";
 
 iniciarModal(cargarAyuda);
 
@@ -73,6 +73,10 @@ iniciarFormulario("form-registro", reglasRegistro, async (formulario) => {
 iniciarCancelar("form-registro", "cancelar");
 
 iniciarLista("lista-usuarios", async (accion, id) => {
+  const sesion = leerSesion();
+  if (sesion === null || String(sesion.id) !== id) {
+    return;
+  }
   const estado = document.querySelector("#estado-usuarios");
   if (accion === "editar") {
     try {
@@ -89,8 +93,7 @@ iniciarLista("lista-usuarios", async (accion, id) => {
   ) {
     try {
       await borrar("usuarios", id);
-      vaciarSiEditando("form-registro", id);
-      cargarUsuarios();
+      cerrarSesion();
     } catch {
       estado.textContent =
         "No se ha podido borrar el usuario. Inténtalo más tarde.";
@@ -107,7 +110,8 @@ async function cargarUsuarios() {
   estado.textContent = "Cargando usuarios…";
   try {
     const usuarios = await obtenerTodos("usuarios");
-    pintarUsuarios(usuarios);
+    const sesion = leerSesion();
+    pintarUsuarios(usuarios, sesion === null ? null : sesion.id);
     estado.textContent = "";
   } catch {
     estado.textContent =
@@ -206,6 +210,49 @@ async function cargarAyuda() {
     ayuda.textContent = "No se ha podido cargar la ayuda. Inténtalo más tarde.";
   }
 }
+
+iniciarFormulario("form-acceso", reglasAcceso, async (formulario) => {
+  const aviso = document.querySelector("#error-acceso");
+  aviso.textContent = "";
+  try {
+    const parametros = new URLSearchParams();
+    parametros.set("usuario", formulario.elements.usuario.value.trim());
+    parametros.set("correo", formulario.elements.correo.value.trim());
+    const encontrados = await obtenerTodos("usuarios", parametros);
+    if (encontrados.length === 0) {
+      aviso.textContent = "Usuario o correo incorrectos.";
+      return false;
+    }
+    sessionStorage.setItem(
+      "sesion",
+      JSON.stringify({
+        id: encontrados[0].id,
+        usuario: encontrados[0].usuario,
+      }),
+    );
+    window.location.href = "index.html";
+    return true;
+  } catch {
+    aviso.textContent =
+      "No se ha podido conectar con el servidor. Inténtalo de nuevo.";
+    return false;
+  }
+});
+
+function leerSesion() {
+  const texto = sessionStorage.getItem("sesion");
+  if (texto === null) {
+    return null;
+  }
+  return JSON.parse(texto);
+}
+
+function cerrarSesion() {
+  sessionStorage.removeItem("sesion");
+  window.location.reload();
+}
+
+pintarSesion(leerSesion(), cerrarSesion);
 
 if (hayListado()) {
   cargarCatalogo({ texto: "", tiempo: "cualquiera", orden: "valoracion" });

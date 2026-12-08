@@ -559,7 +559,13 @@
     }
   ],
   "usuarios": [
-  { "id": 1, "usuario": "alex", "correo": "alex@ejemplo.com", "nacimiento": "2004-03-12", "acepto": true }
+    {
+      "usuario": "aaron",
+      "correo": "aaron@gmail.com",
+      "nacimiento": "2001-12-20",
+      "acepto": true,
+      "id": 2
+    }
   ],
   "mensajes": []
 }
