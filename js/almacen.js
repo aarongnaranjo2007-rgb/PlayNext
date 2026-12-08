@@ -2,7 +2,7 @@ const URL_API = "http://localhost:3000";
 
 export async function obtenerTodos(coleccion, parametros) {
   let url = URL_API + "/" + coleccion;
-  if (parametros) {
+  if (parametros && parametros.toString()) {
     url += "?" + parametros.toString();
   }
 

@@ -41,7 +41,8 @@ iniciarFormulario("form-contacto", reglasContacto, async (formulario) => {
     cargarMensajes();
     return true;
   } catch {
-    aviso.textContent = "No se ha podido enviar el mensaje. Inténtalo más tarde.";
+    aviso.textContent =
+      "No se ha podido enviar el mensaje. Inténtalo más tarde.";
     return false;
   }
 });
@@ -62,7 +63,8 @@ iniciarFormulario("form-registro", reglasRegistro, async (formulario) => {
     cargarUsuarios();
     return true;
   } catch {
-    aviso.textContent = "No se ha podido guardar el usuario. Inténtalo más tarde.";
+    aviso.textContent =
+      "No se ha podido guardar el usuario. Inténtalo más tarde.";
     return false;
   }
 });
@@ -76,7 +78,8 @@ iniciarLista("lista-usuarios", async (accion, id) => {
       const usuario = await obtenerPorId("usuarios", id);
       rellenarUsuario(usuario);
     } catch {
-      estado.textContent = "No se ha podido cargar el usuario. Inténtalo más tarde.";
+      estado.textContent =
+        "No se ha podido cargar el usuario. Inténtalo más tarde.";
     }
   }
   if (
@@ -88,7 +91,8 @@ iniciarLista("lista-usuarios", async (accion, id) => {
       vaciarSiEditando("form-registro", id);
       cargarUsuarios();
     } catch {
-      estado.textContent = "No se ha podido borrar el usuario. Inténtalo más tarde.";
+      estado.textContent =
+        "No se ha podido borrar el usuario. Inténtalo más tarde.";
     }
   }
 });
@@ -105,7 +109,8 @@ async function cargarUsuarios() {
     pintarUsuarios(usuarios);
     estado.textContent = "";
   } catch {
-    estado.textContent = "No se ha podido conectar con el servidor. Inténtalo más tarde.";
+    estado.textContent =
+      "No se ha podido conectar con el servidor. Inténtalo más tarde.";
   }
 }
 cargarUsuarios();
@@ -138,28 +143,57 @@ async function cargarMensajes() {
     pintarMensajes(mensajes, motivos);
     estado.textContent = "";
   } catch {
-    estado.textContent = "No se ha podido conectar con el servidor. Inténtalo más tarde.";
+    estado.textContent =
+      "No se ha podido conectar con el servidor. Inténtalo más tarde.";
   }
 }
 cargarMensajes();
 
-if (hayListado()) {
-  const mostrarJuegos = (tiempo) => {
-    const visibles = [];
-    for (const juego of juegos) {
-      if (tiempo === "cualquiera" || juego.duracion === tiempo) {
-        visibles.push(juego);
-      }
-    }
-    pintarListado(visibles, generos);
-    pintarContador(visibles.length);
-  };
+async function cargarCatalogo(tiempo) {
+  const estado = document.querySelector("#estado-juegos");
+  estado.textContent = "Cargando catálogo...";
+  const parametros = new URLSearchParams();
+  if (tiempo !== "cualquiera") {
+    parametros.set("duracion", tiempo);
+  }
 
-  mostrarJuegos("cualquiera");
-  iniciarFiltro("filtro", mostrarJuegos);
-} else if (hayFicha()) {
+  try {
+    const juegos = await obtenerTodos("juegos", parametros);
+    const generos = await obtenerTodos("generos");
+    pintarListado(juegos, generos);
+    pintarContador(juegos.length);
+    if (juegos.length === 0) {
+      estado.textContent = "No hay juegos que cumplan estos filtros.";
+    } else {
+      estado.textContent = "";
+    }
+  } catch {
+    estado.textContent =
+      "No se ha podido conectar con el servidor. Inténtalo más tarde.";
+  }
+}
+
+async function cargarFicha() {
+  const estado = document.querySelector("#estado-ficha");
   const id = location.search.slice(4);
-  const juego = juegos.find((j) => j.id === id);
-  pintarFicha(juego, generos);
-  pintarParecidos(juego, juegos, generos);
+  estado.textContent = "Cargando ficha...";
+
+  try {
+    const juego = await obtenerPorId("juegos", id);
+    const generos = await obtenerTodos("generos");
+    const juegos = await obtenerTodos("juegos");
+    pintarFicha(juego, generos);
+    pintarParecidos(juego, juegos, generos);
+    estado.textContent = "";
+  } catch {
+    estado.textContent =
+      "No se ha podido conectar con el servidor. Inténtalo más tarde.";
+  }
+}
+
+if (hayListado()) {
+  cargarCatalogo("cualquiera");
+  iniciarFiltro("filtro", cargarCatalogo);
+} else if (hayFicha()) {
+  cargarFicha();
 }
