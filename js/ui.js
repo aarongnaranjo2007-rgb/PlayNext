@@ -406,6 +406,9 @@ export function rellenarUsuario(usuario) {
 
 export function vaciarSiEditando(idFormulario, id) {
   const formulario = document.querySelector("#" + idFormulario);
+  if (!formulario) {
+    return;
+  }
   if (formulario.elements.id.value === id) {
     vaciarFormulario(formulario);
   }
@@ -565,25 +568,24 @@ export function pintarParecidos(juego, juegos, generos) {
 }
 
 export function pintarSesion(sesion, alCerrar) {
-  const enlace = document.querySelector('nav a[href="acceso.html"]');
-  if (!enlace) {
+  const zona = document.querySelector("#zona-sesion");
+  if (!zona) {
     return;
   }
-  const elemento = enlace.parentElement;
-  elemento.textContent = "";
+  zona.textContent = "";
 
   if (sesion === null) {
-    elemento.appendChild(enlace);
+    const enlace = crearElemento("a", "Acceder");
+    enlace.href = "acceso.html";
+    zona.appendChild(enlace);
     return;
   }
 
-  const saludo = document.createElement("span");
-  saludo.textContent = "Hola, " + sesion.usuario + " ";
+  const saludo = crearElemento("span", "Hola, " + sesion.usuario + " ");
 
-  const boton = document.createElement("button");
+  const boton = crearElemento("button", "Cerrar sesión");
   boton.type = "button";
-  boton.textContent = "Cerrar sesión";
   boton.addEventListener("click", alCerrar);
 
-  elemento.append(saludo, boton);
+  zona.append(saludo, boton);
 }

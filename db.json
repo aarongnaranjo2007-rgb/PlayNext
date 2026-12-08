@@ -558,14 +558,6 @@
       "nombre": "Otro"
     }
   ],
-  "usuarios": [
-    {
-      "usuario": "aaron",
-      "correo": "aaron@gmail.com",
-      "nacimiento": "2001-12-20",
-      "acepto": true,
-      "id": 2
-    }
-  ],
+  "usuarios": [],
   "mensajes": []
 }

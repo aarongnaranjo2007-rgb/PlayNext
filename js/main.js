@@ -20,6 +20,7 @@ import {
   iniciarLista,
   confirmarBorrado,
   rellenarUsuario,
+  vaciarSiEditando,
   iniciarContador,
   leerMensaje,
   pintarMensajes,
@@ -230,7 +231,8 @@ iniciarFormulario("form-acceso", reglasAcceso, async (formulario) => {
         usuario: encontrados[0].usuario,
       }),
     );
-    window.location.href = "index.html";
+    actualizarSesion();
+    aviso.textContent = "Sesión iniciada como " + encontrados[0].usuario + ".";
     return true;
   } catch {
     aviso.textContent =
@@ -248,8 +250,17 @@ function leerSesion() {
 }
 
 function cerrarSesion() {
+  const sesion = leerSesion();
   sessionStorage.removeItem("sesion");
-  window.location.reload();
+  if (sesion !== null) {
+    vaciarSiEditando("form-registro", String(sesion.id));
+  }
+  actualizarSesion();
+}
+
+function actualizarSesion() {
+  pintarSesion(leerSesion(), cerrarSesion);
+  cargarUsuarios();
 }
 
 pintarSesion(leerSesion(), cerrarSesion);
