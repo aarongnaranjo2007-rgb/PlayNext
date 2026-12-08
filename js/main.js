@@ -32,10 +32,18 @@ import { reglasRegistro, reglasContacto } from "./validacion.js";
 
 iniciarModal();
 
-iniciarFormulario("form-contacto", reglasContacto, (formulario) => {
-  crear("mensajes", leerMensaje(formulario));
-  recordarContacto(formulario);
-  pintarMensajes(obtenerTodos("mensajes"), motivos);
+iniciarFormulario("form-contacto", reglasContacto, async (formulario) => {
+  const aviso = document.querySelector("#error-guardar-mensaje");
+  aviso.textContent = "";
+  try {
+    await crear("mensajes", leerMensaje(formulario));
+    recordarContacto(formulario);
+    cargarMensajes();
+    return true;
+  } catch {
+    aviso.textContent = "No se ha podido enviar el mensaje. Inténtalo más tarde.";
+    return false;
+  }
 });
 rellenarContacto();
 
@@ -102,15 +110,38 @@ async function cargarUsuarios() {
 }
 cargarUsuarios();
 
-iniciarLista("lista-mensajes", (accion, id) => {
+iniciarLista("lista-mensajes", async (accion, id) => {
   if (
     accion === "borrar" &&
     confirmarBorrado("¿Seguro que quieres borrar este mensaje?")
   ) {
-    borrar("mensajes", id);
-    pintarMensajes(obtenerTodos("mensajes"), motivos);
+    try {
+      await borrar("mensajes", id);
+      cargarMensajes();
+    } catch {
+      document.querySelector("#estado-mensajes").textContent =
+        "No se ha podido borrar el mensaje. Inténtalo más tarde.";
+    }
   }
 });
+
+async function cargarMensajes() {
+  const estado = document.querySelector("#estado-mensajes");
+  if (!estado) {
+    return;
+  }
+
+  estado.textContent = "Cargando mensajes…";
+  try {
+    const mensajes = await obtenerTodos("mensajes");
+    const motivos = await obtenerTodos("motivos");
+    pintarMensajes(mensajes, motivos);
+    estado.textContent = "";
+  } catch {
+    estado.textContent = "No se ha podido conectar con el servidor. Inténtalo más tarde.";
+  }
+}
+cargarMensajes();
 
 if (hayListado()) {
   const mostrarJuegos = (tiempo) => {

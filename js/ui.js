@@ -444,10 +444,8 @@ export function pintarMensajes(mensajes, motivos) {
 
   for (const mensaje of mensajes) {
     const item = document.createElement("li");
-    const cabecera = crearElemento(
-      "p",
-      mensaje.nombre + " · " + motivos[mensaje.motivo],
-    );
+    const motivo = motivos.find((m) => m.id === mensaje.motivo);
+    const cabecera = crearElemento("p", mensaje.nombre + " · " + motivo.nombre);
     const texto = crearElemento("p", mensaje.mensaje);
 
     const borrar = crearElemento("button", "Borrar");
