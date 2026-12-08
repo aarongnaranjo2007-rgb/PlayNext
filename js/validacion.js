@@ -10,6 +10,11 @@ export const reglasRegistro = {
   acepto: (campos) => validarAceptar(campos.acepto.checked),
 };
 
+export const reglasAcceso = {
+  usuario: (campos) => validarNombre(campos.usuario.value),
+  correo: (campos) => validarEmail(campos.correo.value),
+};
+
 export const reglasContacto = {
   nombre: (campos) => validarNombre(campos.nombre.value),
   email: (campos) => validarEmail(campos.email.value),
