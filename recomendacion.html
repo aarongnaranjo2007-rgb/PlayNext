@@ -1,29 +1,65 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recomendación · PlayNext</title>
-    <link rel="stylesheet" href="css/main.css">
-</head>
-<body>
-    <header>
-        <a href="index.html">PlayNext</a>
-        <nav>
-            <ul>
-                <li><a href="catalogo.html">Explorar Catálogo</a></li>
-                <li><a href="registro.html">Registro</a></li>
-                <li><a href="contacto.html">Contacto</a></li>
-                <li id="zona-sesion"><a href="acceso.html">Acceder</a></li>
-                <li><button type="button">Sobre el Proyecto</button></li>
-            </ul>
-        </nav>
-    </header>
-     <main>
-        <h1>Recomendación</h1>
-        <a href="preferencias.html">Modificar filtros</a>
-        <a href="ficha.html?id=helldivers-2">Ver detalles del juego</a>
-    </main>
-    <script type="module" src="js/main.js"></script>
-</body>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Recomendación · PlayNext</title>
+        <link rel="stylesheet" href="css/main.css">
+    </head>
+    <body>
+        <header class="header">
+            <a class="header__brand" href="index.html">PlayNext</a>
+            <nav class="header__nav" aria-label="Principal">
+                <ul class="header__list">
+                    <li><a class="header__link" href="catalogo.html">Explorar Catálogo</a></li>
+                    <li><a class="header__link" href="registro.html">Registro</a></li>
+                    <li><a class="header__link" href="contacto.html">Contacto</a></li>
+                    <li><button class="header__link" type="button">Sobre el Proyecto</button></li>
+                    <li class="header__session" id="zona-sesion"><a class="header__link" href="acceso.html">Acceder</a></li>
+                </ul>
+            </nav>
+        </header>
+        <main class="recommendation">
+            <h1>Te recomendamos este juego para hoy</h1>
+            <p class="recommendation__description">Basado en tus preferencias: partida rápida (&lt; 45 min), plataforma Steam y géneros preferidos Acción y Cooperativo.</p>
+
+            <article class="card">
+                <h2 class="card__title">HELLDIVERS 2</h2>
+                <p class="card__rating">4.7 / 5</p>
+                <ul class="card__tags">
+                    <li class="chip">Acción</li>
+                    <li class="chip">Cooperativo</li>
+                    <li class="chip">Steam</li>
+                    <li class="chip">~30 min / partida</li>
+                </ul>
+                <p class="card__synopsis">Únete a las fuerzas de Helldivers y lucha por la libertad a través de una galaxia hostil en este frenético shooter cooperativo en tercera persona. Misiones dinámicas diseñadas para partidas de 30 a 45 minutos.</p>
+
+                <section class="card__factors">
+                    <h3 class="card__factors-title">¿Por qué encaja contigo hoy?</h3>
+                    <p class="card__factors-count">3 factores claves</p>
+                    <ul class="card__factors-list">
+                        <li class="key-factor">
+                            <h4 class="key-factor__title">Duración exacta</h4>
+                            <p class="key-factor__text">Se adapta a tu partida rápida de menos de 45 min. Las operaciones estándar toman entre 20 y 35 minutos sin penalización por salida.</p>
+                        </li>
+                        <li class="key-factor">
+                            <h4 class="key-factor__title">Disponibilidad en Steam</h4>
+                            <p class="key-factor__text">Disponible directamente en tu plataforma preferida con sincronización en la nube y logros.</p>
+                        </li>
+                        <li class="key-factor">
+                            <h4 class="key-factor__title">Coincidencia de género</h4>
+                            <p class="key-factor__text">Coincide al 100% con tu gusto por Acción intensa y dinámica cooperativa o en escuadrón aleatorio instantáneo.</p>
+                        </li>
+                    </ul>
+                </section>
+            </article>
+
+            <nav class="recommendation__actions" aria-label="Acciones de la recomendación">
+                <a class="button button--secondary" href="preferencias.html">Modificar mis filtros</a>
+                <a class="button button--secondary" href="recomendacion.html">Probar con otro juego</a>
+                <a class="button button--primary" href="ficha.html?id=helldivers-2">Ver detalles del juego</a>
+            </nav>
+        </main>
+        <script type="module" src="js/main.js"></script>
+    </body>
 </html>

@@ -1,35 +1,35 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inicio · PlayNext</title>
-    <link rel="stylesheet" href="css/main.css">
-</head>
-<body>
-    <header>
-        <a href="index.html">PlayNext</a>
-        <nav>
-            <ul>
-                <li><a href="catalogo.html">Explorar Catálogo</a></li>
-                <li><a href="registro.html">Registro</a></li>
-                <li><a href="contacto.html">Contacto</a></li>
-                <li id="zona-sesion"><a href="acceso.html">Acceder</a></li>
-                <li><button type="button">Sobre el Proyecto</button></li>
-            </ul>
-        </nav>
-    </header>   
-    <main>
-        <h1>¿A qué juego jugar ahora mismo?</h1>
-        <p>Descubre qué jugar solo o con amigos en menos de 2 minutos</p>
-        <a href="preferencias.html">Elegir por mí</a>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Inicio · PlayNext</title>
+        <link rel="stylesheet" href="css/main.css">
+    </head>
+    <body>
+        <header class="header">
+            <a class="header__brand" href="index.html">PlayNext</a>
+            <nav class="header__nav" aria-label="Principal">
+                <ul class="header__list">
+                    <li><a class="header__link" href="catalogo.html">Explorar Catálogo</a></li>
+                    <li><a class="header__link" href="registro.html">Registro</a></li>
+                    <li><a class="header__link" href="contacto.html">Contacto</a></li>
+                    <li><button class="header__link" type="button">Sobre el Proyecto</button></li>
+                    <li class="header__session" id="zona-sesion"><a class="header__link" href="acceso.html">Acceder</a></li>
+                </ul>
+            </nav>
+        </header>
+        <main class="hero">
+            <h1 class="hero__title">¿A qué juego jugar ahora mismo?</h1>
+            <p class="hero__subtitle">Descubre qué jugar solo o con amigos en menos de 2 minutos</p>
+            <a class="button button--primary" href="preferencias.html">Elegir por mí</a>
 
-        <p>O entra directamente</p>
-        <ul>
-            <li><a href="preferencias.html">Jugar solo</a></li>
-            <li><a href="preferencias.html">Jugar con amigos</a></li>
-        </ul>
-    </main>
-    <script type="module" src="js/main.js"></script>
-</body>
+            <p class="hero__label">O entra directamente</p>
+            <ul class="hero__quick-access">
+                <li><a class="button button--secondary" href="preferencias.html">Jugar solo</a></li>
+                <li><a class="button button--secondary" href="preferencias.html">Jugar con amigos</a></li>
+            </ul>
+        </main>
+        <script type="module" src="js/main.js"></script>
+    </body>
 </html>

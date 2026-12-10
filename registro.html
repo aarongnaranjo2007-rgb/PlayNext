@@ -1,78 +1,78 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registro · PlayNext</title>
-    <link rel="stylesheet" href="css/main.css">
-</head>
-<body>
-    <header>
-        <a href="index.html">PlayNext</a>
-        <nav>
-            <ul>
-                <li><a href="catalogo.html">Explorar Catálogo</a></li>
-                <li><a href="registro.html">Registro</a></li>
-                <li><a href="contacto.html">Contacto</a></li>
-                <li id="zona-sesion"><a href="acceso.html">Acceder</a></li>
-                <li><button type="button">Sobre el Proyecto</button></li>
-            </ul>
-        </nav>
-    </header>
-    <main>
-        <h1>Registro</h1>
-        <form id="form-registro" novalidate>
-            <input type="hidden" name="id" id="usuario-id">
-
-            <fieldset>
-                <legend>Datos de la cuenta</legend>
-                <ul>
-                    <li>
-                        <label for="usuario">Nombre de usuario</label>
-                        <input type="text" id="usuario" name="usuario" required maxlength="20" aria-describedby="error-usuario">
-                        <span id="error-usuario"></span>
-                    </li>
-                    <li>
-                        <label for="correo">Correo electrónico</label>
-                        <input type="email" id="correo" name="correo" required aria-describedby="error-correo">
-                        <span id="error-correo"></span>
-                    </li>
-                    <li>
-                        <label for="password">Contraseña</label>
-                        <input type="password" id="password" name="password" required aria-describedby="error-password">
-                        <span id="error-password"></span>
-                    </li>
-                    <li>
-                        <label for="repetir">Repetir contraseña</label>
-                        <input type="password" id="repetir" name="repetir" required aria-describedby="error-repetir">
-                        <span id="error-repetir"></span>
-                    </li>
-                    <li>
-                        <label for="nacimiento">Fecha de nacimiento</label>
-                        <input type="date" id="nacimiento" name="nacimiento" required aria-describedby="error-nacimiento">
-                        <span id="error-nacimiento"></span>
-                    </li>
-                    <li>
-                        <input type="checkbox" id="acepto" name="acepto" required aria-describedby="error-acepto">
-                        <label for="acepto">Acepto las condiciones</label>
-                        <span id="error-acepto"></span>
-                    </li>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Registro · PlayNext</title>
+        <link rel="stylesheet" href="css/main.css">
+    </head>
+    <body>
+        <header class="header">
+            <a class="header__brand" href="index.html">PlayNext</a>
+            <nav class="header__nav" aria-label="Principal">
+                <ul class="header__list">
+                    <li><a class="header__link" href="catalogo.html">Explorar Catálogo</a></li>
+                    <li><a class="header__link" href="registro.html">Registro</a></li>
+                    <li><a class="header__link" href="contacto.html">Contacto</a></li>
+                    <li><button class="header__link" type="button">Sobre el Proyecto</button></li>
+                    <li class="header__session" id="zona-sesion"><a class="header__link" href="acceso.html">Acceder</a></li>
                 </ul>
-            </fieldset>
-            <p id="error-guardar-usuario" role="alert"></p>
-            <p>
-                <button type="submit">Guardar</button>
-                <button type="button" id="cancelar">Cancelar</button>
-            </p>
-        </form>
+            </nav>
+        </header>
+        <main>
+            <h1>Registro</h1>
+            <form class="form" id="form-registro" novalidate>
+                <input type="hidden" name="id" id="usuario-id">
 
-        <section>
-            <h2>Usuarios</h2>
-            <p id="estado-usuarios" role="status"></p>
-            <ul id="lista-usuarios"></ul>
-        </section>
-       
-    </main>
-    <script type="module" src="js/main.js"></script>
-</body>
+                <fieldset class="form__group">
+                    <legend class="form__legend">Datos de la cuenta</legend>
+                    <ul class="form__fields">
+                        <li class="field">
+                            <label class="field__label" for="usuario">Nombre de usuario</label>
+                            <input class="field__input" type="text" id="usuario" name="usuario" required maxlength="20" aria-describedby="error-usuario">
+                            <span class="field__error" id="error-usuario"></span>
+                        </li>
+                        <li class="field">
+                            <label class="field__label" for="correo">Correo electrónico</label>
+                            <input class="field__input" type="email" id="correo" name="correo" required aria-describedby="error-correo">
+                            <span class="field__error" id="error-correo"></span>
+                        </li>
+                        <li class="field">
+                            <label class="field__label" for="password">Contraseña</label>
+                            <input class="field__input" type="password" id="password" name="password" required aria-describedby="error-password">
+                            <span class="field__error" id="error-password"></span>
+                        </li>
+                        <li class="field">
+                            <label class="field__label" for="repetir">Repetir contraseña</label>
+                            <input class="field__input" type="password" id="repetir" name="repetir" required aria-describedby="error-repetir">
+                            <span class="field__error" id="error-repetir"></span>
+                        </li>
+                        <li class="field">
+                            <label class="field__label" for="nacimiento">Fecha de nacimiento</label>
+                            <input class="field__input" type="date" id="nacimiento" name="nacimiento" required aria-describedby="error-nacimiento">
+                            <span class="field__error" id="error-nacimiento"></span>
+                        </li>
+                        <li class="field field--checkbox">
+                            <input class="field__checkbox" type="checkbox" id="acepto" name="acepto" required aria-describedby="error-acepto">
+                            <label class="field__label" for="acepto">Acepto las condiciones</label>
+                            <span class="field__error" id="error-acepto"></span>
+                        </li>
+                    </ul>
+                </fieldset>
+                <p class="notice notice--error" id="error-guardar-usuario" role="alert"></p>
+                <p class="form__actions">
+                    <button class="button button--primary" type="submit">Guardar</button>
+                    <button class="button button--secondary" type="button" id="cancelar">Cancelar</button>
+                </p>
+            </form>
+
+            <section class="records">
+                <h2>Usuarios</h2>
+                <p class="notice" id="estado-usuarios" role="status"></p>
+                <ul class="records__list" id="lista-usuarios"></ul>
+            </section>
+
+        </main>
+        <script type="module" src="js/main.js"></script>
+    </body>
 </html>
