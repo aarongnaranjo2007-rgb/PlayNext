@@ -1,1 +1,5 @@
-// Pendiente: se completa en los siguientes pasos.
+.o-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--grid-min, 16rem)), 1fr));
+  gap: var(--grid-gap, var(--spacing-4));
+}

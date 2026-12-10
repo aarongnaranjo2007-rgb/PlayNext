@@ -1,1 +1,39 @@
-// Pendiente: se completa en los siguientes pasos.
+html {
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--font-family);
+}
+
+body {
+  font-size: var(--typography-body-lg-size);
+  line-height: var(--typography-body-lg-line-height);
+  font-weight: var(--font-weight-regular);
+}
+
+h1 {
+  font-size: var(--typography-display-size);
+  line-height: var(--typography-display-line-height);
+  font-weight: var(--font-weight-extrabold);
+}
+
+h2 {
+  font-size: var(--typography-heading-1-size);
+  line-height: var(--typography-heading-1-line-height);
+  font-weight: var(--font-weight-semibold);
+}
+
+h3 {
+  font-size: var(--typography-heading-2-size);
+  line-height: var(--typography-heading-2-line-height);
+  font-weight: var(--font-weight-semibold);
+}
+
+h4 {
+  font-size: var(--typography-heading-3-size);
+  line-height: var(--typography-heading-3-line-height);
+  font-weight: var(--font-weight-semibold);
+}
+
+a {
+  color: var(--color-primary);
+}

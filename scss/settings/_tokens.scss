@@ -1,1 +1,103 @@
-// Pendiente: se completa en los siguientes pasos.
+:root {
+  --green-50: #ebfcec;
+  --green-100: #d8f7db;
+  --green-200: #b5e8bb;
+  --green-300: #8cd396;
+  --green-400: #61ba71;
+  --green-500: #3a9f51;
+  --green-600: #118336;
+  --green-700: #006927;
+  --green-800: #02501c;
+  --green-900: #003610;
+  --green-950: #04200a;
+
+  --cream-50: #fcf7e8;
+  --cream-100: #f2edde;
+  --cream-200: #ded9cb;
+  --cream-300: #c4bfb1;
+  --cream-400: #a8a395;
+  --cream-500: #8c877a;
+  --cream-600: #726d60;
+  --cream-700: #5b564a;
+  --cream-800: #454135;
+  --cream-900: #2f2b20;
+  --cream-950: #1d190f;
+
+  --coral-50: #fef4f3;
+  --coral-100: #ffe6e4;
+  --coral-200: #fecbc6;
+  --coral-300: #ffa39b;
+  --coral-400: #ec7e77;
+  --coral-500: #d25e58;
+  --coral-600: #b3423f;
+  --coral-700: #952d2c;
+  --coral-800: #741d1d;
+  --coral-900: #501212;
+  --coral-950: #2e0d0c;
+
+  --white: #ffffff;
+}
+:root {
+  color-scheme: light dark;
+
+  --color-surface: light-dark(var(--cream-50), var(--cream-950));
+  --color-surface-container: light-dark(var(--white), var(--cream-900));
+  --color-outline-variant: light-dark(var(--cream-200), var(--cream-800));
+  --color-on-surface: light-dark(var(--cream-950), var(--cream-50));
+  --color-on-surface-variant: light-dark(var(--cream-600), var(--cream-300));
+  --color-primary: light-dark(var(--green-600), var(--green-400));
+  --color-on-primary: light-dark(var(--white), var(--cream-950));
+  --color-secondary-container: light-dark(var(--cream-100), var(--cream-800));
+  --color-on-secondary-container: light-dark(var(--cream-900), var(--cream-100));
+  --color-tertiary-container: light-dark(var(--coral-50), var(--cream-800));
+  --color-on-tertiary-container: light-dark(var(--coral-900), var(--coral-200));
+
+  --color-rating: light-dark(var(--coral-600), var(--coral-300));
+  --color-error: light-dark(var(--coral-700), var(--coral-300));
+}
+:root {
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-12: 3rem;
+
+  --radius-none: 0;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-full: 9999px;
+}
+:root {
+  --font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-weight-extrabold: 800;
+
+  --typography-display-size: clamp(1.75rem, 1.5rem + 1vw, 2rem);
+  --typography-display-line-height: 1.25;
+
+  --typography-heading-1-size: 1.5rem;
+  --typography-heading-1-line-height: 1.333;
+
+  --typography-heading-2-size: 1.25rem;
+  --typography-heading-2-line-height: 1.4;
+
+  --typography-heading-3-size: 1.125rem;
+  --typography-heading-3-line-height: 1.333;
+
+  --typography-body-lg-size: 1rem;
+  --typography-body-lg-line-height: 1.5;
+
+  --typography-body-md-size: 0.875rem;
+  --typography-body-md-line-height: 1.429;
+
+  --typography-label-md-size: 0.75rem;
+  --typography-label-md-line-height: 1.333;
+}
+:root {
+  --elevation-level-1: 0 0.125rem 0.25rem rgb(0 0 0 / 0.06);
+  --elevation-level-2: 0 0.5rem 1rem rgb(0 0 0 / 0.1);
+}

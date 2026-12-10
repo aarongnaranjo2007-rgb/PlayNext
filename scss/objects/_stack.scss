@@ -1,1 +1,17 @@
-// Pendiente: se completa en los siguientes pasos.
+.o-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap, var(--spacing-4));
+
+  &--sm {
+    --stack-gap: var(--spacing-2);
+  }
+
+  &--lg {
+    --stack-gap: var(--spacing-8);
+  }
+
+  &--xl {
+    --stack-gap: var(--spacing-12);
+  }
+}

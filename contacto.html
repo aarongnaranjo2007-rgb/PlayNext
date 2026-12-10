@@ -5,6 +5,9 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Contacto · PlayNext</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
         <link rel="stylesheet" href="css/main.css">
     </head>
 
@@ -12,10 +15,10 @@
         <header class="header">
             <a class="header__brand" href="index.html">PlayNext</a>
             <nav class="header__nav" aria-label="Principal">
-                <ul class="header__list">
+                <ul class="header__list" role="list">
                     <li><a class="header__link" href="catalogo.html">Explorar Catálogo</a></li>
                     <li><a class="header__link" href="registro.html">Registro</a></li>
-                    <li><a class="header__link" href="contacto.html">Contacto</a></li>
+                    <li><a class="header__link" href="contacto.html" aria-current="page">Contacto</a></li>
                     <li><button class="header__link" type="button">Sobre el Proyecto</button></li>
                     <li class="header__session" id="zona-sesion"><a class="header__link" href="acceso.html">Acceder</a></li>
                 </ul>
@@ -27,32 +30,32 @@
             <form class="form" id="form-contacto" novalidate>
                 <fieldset class="form__group">
                     <legend class="form__legend">Tu consulta</legend>
-                    <ul class="form__fields">
+                    <ul class="form__fields" role="list">
                         <li class="field">
                             <label class="field__label" for="nombre">Nombre</label>
-                            <input class="field__input" type="text" id="nombre" name="nombre" required maxlength="40" aria-describedby="error-nombre">
-                            <span class="field__error" id="error-nombre"></span>
+                            <input class="input" type="text" id="nombre" name="nombre" required maxlength="40" aria-describedby="error-nombre">
+                            <p class="field__error" id="error-nombre"></p>
                         </li>
                         <li class="field">
                             <label class="field__label" for="email">Correo electrónico</label>
-                            <input class="field__input" type="email" id="email" name="email" required aria-describedby="error-email">
-                            <span class="field__error" id="error-email"></span>
+                            <input class="input" type="email" id="email" name="email" required aria-describedby="error-email">
+                            <p class="field__error" id="error-email"></p>
                         </li>
                         <li class="field">
                             <label class="field__label" for="telefono">Teléfono (opcional)</label>
-                            <input class="field__input" type="tel" id="telefono" name="telefono" aria-describedby="error-telefono">
-                            <span class="field__error" id="error-telefono"></span>
+                            <input class="input" type="tel" id="telefono" name="telefono" aria-describedby="error-telefono">
+                            <p class="field__error" id="error-telefono"></p>
                         </li>
                         <li class="field">
                             <label class="field__label" for="motivo">Motivo</label>
-                            <select class="field__input" id="motivo" name="motivo" required aria-describedby="error-motivo">
+                            <select class="input" id="motivo" name="motivo" required aria-describedby="error-motivo">
                                 <option value="">Elige un motivo</option>
                                 <option value="proponer-juego">Proponer un juego</option>
                                 <option value="error-datos">Error en los datos de un juego</option>
                                 <option value="sugerencia">Sugerencia de mejora</option>
                                 <option value="otro">Otro</option>
                             </select>
-                            <span class="field__error" id="error-motivo"></span>
+                            <p class="field__error" id="error-motivo"></p>
                         </li>
                         <li class="field field--checkbox">
                             <input class="field__checkbox" type="checkbox" id="llamar" name="llamar">
@@ -60,14 +63,14 @@
                         </li>
                         <li class="field">
                             <label class="field__label" for="mensaje">Mensaje</label>
-                            <textarea class="field__input" id="mensaje" name="mensaje" required minlength="20" maxlength="500" rows="5" aria-describedby="error-mensaje"></textarea>
+                            <textarea class="input" id="mensaje" name="mensaje" required minlength="20" maxlength="500" rows="5" aria-describedby="error-mensaje"></textarea>
                             <span class="field__hint" id="contador-mensaje">0 / 500</span>
-                            <span class="field__error" id="error-mensaje"></span>
+                            <p class="field__error" id="error-mensaje"></p>
                         </li>
                     </ul>
                 </fieldset>
 
-                <p class="notice notice--error" id="error-guardar-mensaje" role="alert"></p>
+                <p class="alert alert--error" id="error-guardar-mensaje" role="alert"></p>
                 <p class="form__actions">
                     <button class="button button--primary" type="submit">Enviar</button>
                 </p>
@@ -75,8 +78,8 @@
 
             <section class="records">
                 <h2>Mensajes enviados</h2>
-                <p class="notice" id="estado-mensajes" role="status"></p>
-                <ul class="records__list" id="lista-mensajes"></ul>
+                <p class="alert" id="estado-mensajes" role="status"></p>
+                <ul class="records__list" role="list" id="lista-mensajes"></ul>
             </section>
         </main>
         <script type="module" src="js/main.js"></script>

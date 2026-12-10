@@ -1,1 +1,7 @@
-// Pendiente: se completa en los siguientes pasos.
+.o-container {
+  --container-max: 69rem;
+  --container-gutter: var(--spacing-4);
+
+  inline-size: min(100% - 2 * var(--container-gutter), var(--container-max));
+  margin-inline: auto;
+}

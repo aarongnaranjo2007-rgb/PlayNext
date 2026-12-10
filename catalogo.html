@@ -4,14 +4,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Catálogo · PlayNext</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
         <link rel="stylesheet" href="css/main.css">
     </head>
     <body>
         <header class="header">
             <a class="header__brand" href="index.html">PlayNext</a>
             <nav class="header__nav" aria-label="Principal">
-                <ul class="header__list">
-                    <li><a class="header__link" href="catalogo.html">Explorar Catálogo</a></li>
+                <ul class="header__list" role="list">
+                    <li><a class="header__link" href="catalogo.html" aria-current="page">Explorar Catálogo</a></li>
                     <li><a class="header__link" href="registro.html">Registro</a></li>
                     <li><a class="header__link" href="contacto.html">Contacto</a></li>
                     <li><button class="header__link" type="button">Sobre el Proyecto</button></li>
@@ -26,18 +29,18 @@
             <form class="filters" id="filtro">
                 <p class="field">
                     <label class="field__label" for="busqueda">Buscar</label>
-                    <input class="field__input" type="search" id="busqueda" name="busqueda">
+                    <input class="input" type="search" id="busqueda" name="busqueda">
                 </p>
                 <p class="field">
                     <label class="field__label" for="orden">Ordenar por</label>
-                    <select class="field__input" name="orden" id="orden">
+                    <select class="input" name="orden" id="orden">
                         <option value="valoracion">Valoración</option>
                         <option value="titulo">Título</option>
                     </select>
                 </p>
                 <fieldset class="filters__group">
                     <legend class="filters__legend">Modo de juego</legend>
-                    <ul class="filters__chips">
+                    <ul class="filters__chips" role="list">
                         <li><label class="chip"><input class="chip__input" type="checkbox" name="modo" value="solo" id="modo-solo">Jugar solo</label></li>
                         <li><label class="chip"><input class="chip__input" type="checkbox" name="modo" value="grupo" id="modo-grupo">Jugar con amigos</label></li>
                     </ul>
@@ -47,13 +50,13 @@
                     <legend class="filters__legend">Jugadores</legend>
                     <p class="field">
                         <label class="field__label" for="jugadores">Número de jugadores</label>
-                        <input class="field__input" type="number" name="jugadores" id="jugadores" min="1" max="8">
+                        <input class="input" type="number" name="jugadores" id="jugadores" min="1" max="8">
                     </p>
                 </fieldset>
 
                 <fieldset class="filters__group">
                     <legend class="filters__legend">Tiempo disponible</legend>
-                    <ul class="filters__chips">
+                    <ul class="filters__chips" role="list">
                         <li><label class="chip"><input class="chip__input" type="radio" name="tiempo" id="tiempo-cualquiera" value="cualquiera" checked>Cualquiera</label></li>
                         <li><label class="chip"><input class="chip__input" type="radio" name="tiempo" id="tiempo-corta" value="corta">Menos de 45 min</label></li>
                         <li><label class="chip"><input class="chip__input" type="radio" name="tiempo" id="tiempo-media" value="media">1-2 horas</label></li>
@@ -63,7 +66,7 @@
 
                 <fieldset class="filters__group">
                     <legend class="filters__legend">Plataforma</legend>
-                    <ul class="filters__chips">
+                    <ul class="filters__chips" role="list">
                         <li><label class="chip"><input class="chip__input" type="checkbox" name="plataforma" id="plataforma-pc" value="pc">PC</label></li>
                         <li><label class="chip"><input class="chip__input" type="checkbox" name="plataforma" id="plataforma-playstation" value="playstation">PlayStation</label></li>
                         <li><label class="chip"><input class="chip__input" type="checkbox" name="plataforma" id="plataforma-xbox" value="xbox">Xbox</label></li>
@@ -72,7 +75,7 @@
 
                 <fieldset class="filters__group">
                     <legend class="filters__legend">Géneros</legend>
-                    <ul class="filters__chips">
+                    <ul class="filters__chips" role="list">
                         <li><label class="chip"><input class="chip__input" type="checkbox" name="genero" id="genero-accion" value="accion">Acción</label></li>
                         <li><label class="chip"><input class="chip__input" type="checkbox" name="genero" id="genero-roguelike" value="roguelike">Roguelike</label></li>
                         <li><label class="chip"><input class="chip__input" type="checkbox" name="genero" id="genero-cooperativo" value="cooperativo">Cooperativo</label></li>
@@ -89,8 +92,8 @@
                 <h2>Resultados</h2>
                 <p class="catalog__count" id="contador-juegos"></p>
 
-                <p class="notice" id="estado-juegos" role="status"></p>
-                <ul class="catalog__list" id="listado-juegos"></ul>
+                <p class="alert" id="estado-juegos" role="status"></p>
+                <ul class="catalog__list" role="list" id="listado-juegos"></ul>
             </section>
         </main>
         <script type="module" src="js/main.js"></script>
