@@ -1,0 +1,51 @@
+@use "../tools/mixins" as *;
+
+.button {
+  --button-bg: var(--color-primary);
+  --button-bg-hover: color-mix(in oklch, var(--color-primary), var(--color-on-surface) 15%);
+  --button-fg: var(--color-on-primary);
+  --button-border: var(--color-primary);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  min-block-size: 2.75rem;
+  padding: var(--spacing-3) var(--spacing-6);
+  border: 1px solid var(--button-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--button-bg);
+  color: var(--button-fg);
+  font-size: var(--typography-body-lg-size);
+  line-height: var(--typography-body-lg-line-height);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  cursor: pointer;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  &:hover {
+    background-color: var(--button-bg-hover);
+    box-shadow: var(--elevation-level-2);
+  }
+
+  &:focus-visible {
+    @include focus-ring(var(--color-on-surface));
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    opacity: 0.5;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  &--secondary {
+    --button-bg: var(--color-secondary-container);
+    --button-bg-hover: color-mix(in oklch, var(--color-secondary-container), var(--color-on-surface) 8%);
+    --button-fg: var(--color-on-secondary-container);
+    --button-border: var(--color-outline-variant);
+  }
+}

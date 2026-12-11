@@ -22,11 +22,11 @@
                 </ul>
             </nav>
         </header>
-        <main class="catalog">
-            <h1>Catálogo de juegos</h1>
+        <main class="catalog o-container">
+            <h1 class="catalog__title">Catálogo de juegos</h1>
 
-            <h2>Filtros de búsqueda</h2>
-            <form class="filters" id="filtro">
+            <h2 class="catalog__filters-title">Filtros de búsqueda</h2>
+            <form class="filters catalog__filters" id="filtro">
                 <p class="field">
                     <label class="field__label" for="busqueda">Buscar</label>
                     <input class="input" type="search" id="busqueda" name="busqueda">
@@ -93,7 +93,7 @@
                 <p class="catalog__count" id="contador-juegos"></p>
 
                 <p class="alert" id="estado-juegos" role="status"></p>
-                <ul class="catalog__list" role="list" id="listado-juegos"></ul>
+                <ul class="catalog__list o-grid" role="list" id="listado-juegos"></ul>
             </section>
         </main>
         <script type="module" src="js/main.js"></script>

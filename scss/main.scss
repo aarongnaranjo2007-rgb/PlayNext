@@ -31,13 +31,32 @@
   @include meta.load-css("objects/container");
   @include meta.load-css("objects/stack");
   @include meta.load-css("objects/grid");
+  @include meta.load-css("objects/cluster");
 }
 
 // Components: una pieza de la interfaz por parcial, con su nombre de Figma.
 @layer components {
+  @include meta.load-css("components/header");
+  @include meta.load-css("components/hero");
+  @include meta.load-css("components/button");
+  @include meta.load-css("components/chip");
+  @include meta.load-css("components/card");
+  @include meta.load-css("components/key-factor");
+  @include meta.load-css("components/input");
+  @include meta.load-css("components/field");
+  @include meta.load-css("components/alert");
+  @include meta.load-css("components/form");
+  @include meta.load-css("components/preferences");
+  @include meta.load-css("components/filters");
+  @include meta.load-css("components/catalog");
+  @include meta.load-css("components/game-detail");
+  @include meta.load-css("components/related");
+  @include meta.load-css("components/records");
+  @include meta.load-css("components/recommendation");
 }
 
 // Utilities: clases de una sola responsabilidad.
 @layer utilities {
   @include meta.load-css("utilities/visually-hidden");
+  @include meta.load-css("utilities/themes");
 }

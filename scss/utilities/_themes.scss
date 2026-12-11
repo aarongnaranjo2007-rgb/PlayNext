@@ -1,0 +1,15 @@
+.u-theme-light {
+  color-scheme: light;
+  padding-inline: var(--spacing-6);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+}
+
+.u-theme-dark {
+  color-scheme: dark;
+  padding-inline: var(--spacing-6);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+}

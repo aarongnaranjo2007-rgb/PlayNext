@@ -1,3 +1,5 @@
+@use "../tools/mixins" as *;
+
 html {
   background-color: var(--color-surface);
   color: var(--color-on-surface);
@@ -36,4 +38,74 @@ h4 {
 
 a {
   color: var(--color-primary);
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  min-block-size: 2.75rem;
+  padding: var(--spacing-2) var(--spacing-4);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+
+  &:hover {
+    background-color: color-mix(in oklch, var(--color-secondary-container), var(--color-on-surface) 8%);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+article {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-2);
+  padding: var(--spacing-4);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-container);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--color-primary);
+}
+
+dialog {
+  inline-size: min(100% - 2 * var(--spacing-4), 32rem);
+  padding: var(--spacing-6);
+  border: 0;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-container);
+  color: var(--color-on-surface);
+  box-shadow: var(--elevation-level-2);
+
+  &[open] {
+    display: grid;
+    gap: var(--spacing-3);
+  }
+
+  &::backdrop {
+    background-color: rgb(0 0 0 / 50%);
+  }
 }

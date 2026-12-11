@@ -4,4 +4,6 @@
 
   inline-size: min(100% - 2 * var(--container-gutter), var(--container-max));
   margin-inline: auto;
+  padding-block: var(--spacing-8);
+  container-type: inline-size;
 }

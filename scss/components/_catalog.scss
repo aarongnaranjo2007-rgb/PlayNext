@@ -1,0 +1,54 @@
+@use "../tools/mixins" as *;
+
+.catalog {
+  display: grid;
+  gap: var(--spacing-6);
+
+  @include from($bp-lg) {
+    grid-template-columns: 18rem 1fr;
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      "title title"
+      "filters-title results"
+      "filters results";
+    align-items: start;
+    column-gap: var(--spacing-8);
+  }
+
+  &__title {
+    @include from($bp-lg) {
+      grid-area: title;
+    }
+  }
+
+  &__filters-title {
+    @include from($bp-lg) {
+      grid-area: filters-title;
+    }
+  }
+
+  &__filters {
+    @include from($bp-lg) {
+      grid-area: filters;
+    }
+  }
+
+  &__results {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+
+    @include from($bp-lg) {
+      grid-area: results;
+    }
+  }
+
+  &__count {
+    color: var(--color-on-surface-variant);
+    font-size: var(--typography-body-md-size);
+  }
+
+  &__list {
+    --grid-min: 15rem;
+  }
+}

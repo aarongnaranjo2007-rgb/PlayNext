@@ -1,0 +1,99 @@
+@use "../tools/mixins" as *;
+
+.preferences {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+
+  &__mode {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-3);
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  &__option {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-3);
+    min-block-size: 2.75rem;
+    padding: var(--spacing-3) var(--spacing-6);
+    border: 1px solid var(--color-outline-variant);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-container);
+    color: var(--color-on-surface);
+    font-size: var(--typography-heading-3-size);
+    line-height: var(--typography-heading-3-line-height);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--color-primary);
+    }
+
+    &:has(:checked) {
+      border-color: var(--color-primary);
+      background-color: var(--color-secondary-container);
+      color: var(--color-primary);
+    }
+
+    &:has(:focus-visible) {
+      @include focus-ring;
+    }
+  }
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+  }
+
+  &__heading {
+    font-size: var(--typography-heading-3-size);
+    line-height: var(--typography-heading-3-line-height);
+    text-transform: uppercase;
+  }
+
+  &__field {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  &__legend {
+    margin-block-end: var(--spacing-3);
+    padding: 0;
+    font-weight: var(--font-weight-semibold);
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-3);
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-4) var(--spacing-6);
+  }
+
+  &__reset {
+    padding-inline: var(--spacing-2);
+    border: 0;
+    background: none;
+    color: var(--color-on-surface-variant);
+    font-size: var(--typography-body-md-size);
+    font-weight: var(--font-weight-regular);
+    text-decoration: underline;
+
+    &:hover {
+      background: none;
+      color: var(--color-primary);
+    }
+  }
+}

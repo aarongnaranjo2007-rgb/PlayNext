@@ -1,0 +1,7 @@
+.recommendation {
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-4);
+  }
+}

@@ -1,0 +1,9 @@
+.related {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+
+  &__list {
+    --grid-min: 14rem;
+  }
+}

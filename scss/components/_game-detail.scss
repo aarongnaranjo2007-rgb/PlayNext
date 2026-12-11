@@ -1,0 +1,9 @@
+.game-detail {
+  &__info {
+    display: grid;
+    gap: var(--spacing-3);
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+}

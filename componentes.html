@@ -22,8 +22,279 @@
                 </ul>
             </nav>
         </header>
-        <main>
+        <main class="o-container o-stack o-stack--xl">
             <h1>Componentes</h1>
+            <p>Todos los componentes de PlayNext con sus variantes y estados, en modo claro y en modo oscuro.</p>
+
+            <section class="u-theme-light o-container o-stack o-stack--lg" aria-labelledby="titulo-claro">
+                <h2 id="titulo-claro">Modo claro</h2>
+
+                <section class="o-stack">
+                    <h3>Button</h3>
+                    <p>Variantes Primary y Secundary. Pasa el ratón (hover) o usa Tab (foco) para ver los estados.</p>
+                    <p class="o-cluster">
+                        <button class="button button--primary" type="button">Primario</button>
+                        <button class="button button--secondary" type="button">Secundario</button>
+                        <button class="button button--primary" type="button" disabled>Desactivado</button>
+                        <a class="button button--primary" href="preferencias.html">Enlace con aspecto de botón</a>
+                    </p>
+                </section>
+
+                <section class="o-stack">
+                    <h3>Chip</h3>
+                    <ul class="o-cluster" role="list">
+                        <li class="chip">Etiqueta</li>
+                        <li><label class="chip"><input class="chip__input" type="checkbox" name="chip-claro">Sin marcar</label></li>
+                        <li><label class="chip"><input class="chip__input" type="checkbox" name="chip-claro" checked>Marcado</label></li>
+                    </ul>
+                </section>
+
+                <section class="o-stack">
+                    <h3>Input y field</h3>
+                    <ul class="form__fields" role="list">
+                        <li class="field">
+                            <label class="field__label" for="normal-claro">Normal</label>
+                            <input class="input" type="text" id="normal-claro" placeholder="Escribe aquí">
+                        </li>
+                        <li class="field">
+                            <label class="field__label" for="error-campo-claro">Con error</label>
+                            <input class="input" type="email" id="error-campo-claro" value="correo-mal" aria-invalid="true" aria-describedby="error-texto-claro">
+                            <p class="field__error" id="error-texto-claro">Escribe un correo válido, por ejemplo nombre@correo.com.</p>
+                        </li>
+                        <li class="field">
+                            <label class="field__label" for="desactivado-claro">Desactivado</label>
+                            <input class="input" type="text" id="desactivado-claro" value="No editable" disabled>
+                        </li>
+                        <li class="field field--checkbox">
+                            <input class="field__checkbox" type="checkbox" id="casilla-claro">
+                            <label class="field__label" for="casilla-claro">Casilla</label>
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="o-stack">
+                    <h3>Alert</h3>
+                    <p class="alert">Cargando juegos…</p>
+                    <p class="alert alert--success">Mensaje enviado.</p>
+                    <p class="alert alert--error">No se ha podido conectar con el servidor.</p>
+                </section>
+
+                <section class="o-stack">
+                    <h3>Card y Factor Clave</h3>
+                    <p>La misma tarjeta en un hueco ancho (dos columnas) y en huecos estrechos (una columna): container query.</p>
+                    <article class="card">
+                        <h4 class="card__title">HELLDIVERS 2</h4>
+                        <p class="card__rating">4.7 / 5</p>
+                        <ul class="card__tags" role="list">
+                            <li class="chip">Acción</li>
+                            <li class="chip">Cooperativo</li>
+                        </ul>
+                        <p class="card__synopsis">Shooter cooperativo en tercera persona con misiones de 30 a 45 minutos.</p>
+                        <section class="card__factors">
+                            <h5 class="card__factors-title">¿Por qué encaja contigo hoy?</h5>
+                            <p class="card__factors-count">2 factores claves</p>
+                            <ul class="card__factors-list" role="list">
+                                <li class="key-factor">
+                                    <h6 class="key-factor__title">Duración exacta</h6>
+                                    <p class="key-factor__text">Partidas de 20 a 35 minutos.</p>
+                                </li>
+                                <li class="key-factor">
+                                    <h6 class="key-factor__title">Disponibilidad en Steam</h6>
+                                    <p class="key-factor__text">Con sincronización en la nube y logros.</p>
+                                </li>
+                            </ul>
+                        </section>
+                    </article>
+                    <ul class="o-grid" role="list">
+                        <li><article class="card">
+                                <h4 class="card__title">Estrecha 1</h4>
+                                <p class="card__rating">4.7 / 5</p>
+                                <ul class="card__tags" role="list">
+                                    <li class="chip">Acción</li>
+                                    <li class="chip">Cooperativo</li>
+                                </ul>
+                                <p class="card__synopsis">Shooter cooperativo en tercera persona con misiones de 30 a 45 minutos.</p>
+                                <section class="card__factors">
+                                    <h5 class="card__factors-title">¿Por qué encaja contigo hoy?</h5>
+                                    <p class="card__factors-count">2 factores claves</p>
+                                    <ul class="card__factors-list" role="list">
+                                        <li class="key-factor">
+                                            <h6 class="key-factor__title">Duración exacta</h6>
+                                            <p class="key-factor__text">Partidas de 20 a 35 minutos.</p>
+                                        </li>
+                                        <li class="key-factor">
+                                            <h6 class="key-factor__title">Disponibilidad en Steam</h6>
+                                            <p class="key-factor__text">Con sincronización en la nube y logros.</p>
+                                        </li>
+                                    </ul>
+                                </section>
+                            </article></li>
+                        <li><article class="card">
+                                <h4 class="card__title">Estrecha 2</h4>
+                                <p class="card__rating">4.7 / 5</p>
+                                <ul class="card__tags" role="list">
+                                    <li class="chip">Acción</li>
+                                    <li class="chip">Cooperativo</li>
+                                </ul>
+                                <p class="card__synopsis">Shooter cooperativo en tercera persona con misiones de 30 a 45 minutos.</p>
+                                <section class="card__factors">
+                                    <h5 class="card__factors-title">¿Por qué encaja contigo hoy?</h5>
+                                    <p class="card__factors-count">2 factores claves</p>
+                                    <ul class="card__factors-list" role="list">
+                                        <li class="key-factor">
+                                            <h6 class="key-factor__title">Duración exacta</h6>
+                                            <p class="key-factor__text">Partidas de 20 a 35 minutos.</p>
+                                        </li>
+                                        <li class="key-factor">
+                                            <h6 class="key-factor__title">Disponibilidad en Steam</h6>
+                                            <p class="key-factor__text">Con sincronización en la nube y logros.</p>
+                                        </li>
+                                    </ul>
+                                </section>
+                            </article></li>
+                    </ul>
+                </section>
+
+                <section class="o-stack">
+                    <h3>Dialog</h3>
+                    <p>Se abre con «Sobre el Proyecto» en la cabecera.</p>
+                </section>
+            </section>
+
+            <section class="u-theme-dark o-container o-stack o-stack--lg" aria-labelledby="titulo-oscuro">
+                <h2 id="titulo-oscuro">Modo oscuro</h2>
+
+                <section class="o-stack">
+                    <h3>Button</h3>
+                    <p>Variantes Primary y Secundary. Pasa el ratón (hover) o usa Tab (foco) para ver los estados.</p>
+                    <p class="o-cluster">
+                        <button class="button button--primary" type="button">Primario</button>
+                        <button class="button button--secondary" type="button">Secundario</button>
+                        <button class="button button--primary" type="button" disabled>Desactivado</button>
+                        <a class="button button--primary" href="preferencias.html">Enlace con aspecto de botón</a>
+                    </p>
+                </section>
+
+                <section class="o-stack">
+                    <h3>Chip</h3>
+                    <ul class="o-cluster" role="list">
+                        <li class="chip">Etiqueta</li>
+                        <li><label class="chip"><input class="chip__input" type="checkbox" name="chip-oscuro">Sin marcar</label></li>
+                        <li><label class="chip"><input class="chip__input" type="checkbox" name="chip-oscuro" checked>Marcado</label></li>
+                    </ul>
+                </section>
+
+                <section class="o-stack">
+                    <h3>Input y field</h3>
+                    <ul class="form__fields" role="list">
+                        <li class="field">
+                            <label class="field__label" for="normal-oscuro">Normal</label>
+                            <input class="input" type="text" id="normal-oscuro" placeholder="Escribe aquí">
+                        </li>
+                        <li class="field">
+                            <label class="field__label" for="error-campo-oscuro">Con error</label>
+                            <input class="input" type="email" id="error-campo-oscuro" value="correo-mal" aria-invalid="true" aria-describedby="error-texto-oscuro">
+                            <p class="field__error" id="error-texto-oscuro">Escribe un correo válido, por ejemplo nombre@correo.com.</p>
+                        </li>
+                        <li class="field">
+                            <label class="field__label" for="desactivado-oscuro">Desactivado</label>
+                            <input class="input" type="text" id="desactivado-oscuro" value="No editable" disabled>
+                        </li>
+                        <li class="field field--checkbox">
+                            <input class="field__checkbox" type="checkbox" id="casilla-oscuro">
+                            <label class="field__label" for="casilla-oscuro">Casilla</label>
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="o-stack">
+                    <h3>Alert</h3>
+                    <p class="alert">Cargando juegos…</p>
+                    <p class="alert alert--success">Mensaje enviado.</p>
+                    <p class="alert alert--error">No se ha podido conectar con el servidor.</p>
+                </section>
+
+                <section class="o-stack">
+                    <h3>Card y Factor Clave</h3>
+                    <p>La misma tarjeta en un hueco ancho (dos columnas) y en huecos estrechos (una columna): container query.</p>
+                    <article class="card">
+                        <h4 class="card__title">HELLDIVERS 2</h4>
+                        <p class="card__rating">4.7 / 5</p>
+                        <ul class="card__tags" role="list">
+                            <li class="chip">Acción</li>
+                            <li class="chip">Cooperativo</li>
+                        </ul>
+                        <p class="card__synopsis">Shooter cooperativo en tercera persona con misiones de 30 a 45 minutos.</p>
+                        <section class="card__factors">
+                            <h5 class="card__factors-title">¿Por qué encaja contigo hoy?</h5>
+                            <p class="card__factors-count">2 factores claves</p>
+                            <ul class="card__factors-list" role="list">
+                                <li class="key-factor">
+                                    <h6 class="key-factor__title">Duración exacta</h6>
+                                    <p class="key-factor__text">Partidas de 20 a 35 minutos.</p>
+                                </li>
+                                <li class="key-factor">
+                                    <h6 class="key-factor__title">Disponibilidad en Steam</h6>
+                                    <p class="key-factor__text">Con sincronización en la nube y logros.</p>
+                                </li>
+                            </ul>
+                        </section>
+                    </article>
+                    <ul class="o-grid" role="list">
+                        <li><article class="card">
+                                <h4 class="card__title">Estrecha 1</h4>
+                                <p class="card__rating">4.7 / 5</p>
+                                <ul class="card__tags" role="list">
+                                    <li class="chip">Acción</li>
+                                    <li class="chip">Cooperativo</li>
+                                </ul>
+                                <p class="card__synopsis">Shooter cooperativo en tercera persona con misiones de 30 a 45 minutos.</p>
+                                <section class="card__factors">
+                                    <h5 class="card__factors-title">¿Por qué encaja contigo hoy?</h5>
+                                    <p class="card__factors-count">2 factores claves</p>
+                                    <ul class="card__factors-list" role="list">
+                                        <li class="key-factor">
+                                            <h6 class="key-factor__title">Duración exacta</h6>
+                                            <p class="key-factor__text">Partidas de 20 a 35 minutos.</p>
+                                        </li>
+                                        <li class="key-factor">
+                                            <h6 class="key-factor__title">Disponibilidad en Steam</h6>
+                                            <p class="key-factor__text">Con sincronización en la nube y logros.</p>
+                                        </li>
+                                    </ul>
+                                </section>
+                            </article></li>
+                        <li><article class="card">
+                                <h4 class="card__title">Estrecha 2</h4>
+                                <p class="card__rating">4.7 / 5</p>
+                                <ul class="card__tags" role="list">
+                                    <li class="chip">Acción</li>
+                                    <li class="chip">Cooperativo</li>
+                                </ul>
+                                <p class="card__synopsis">Shooter cooperativo en tercera persona con misiones de 30 a 45 minutos.</p>
+                                <section class="card__factors">
+                                    <h5 class="card__factors-title">¿Por qué encaja contigo hoy?</h5>
+                                    <p class="card__factors-count">2 factores claves</p>
+                                    <ul class="card__factors-list" role="list">
+                                        <li class="key-factor">
+                                            <h6 class="key-factor__title">Duración exacta</h6>
+                                            <p class="key-factor__text">Partidas de 20 a 35 minutos.</p>
+                                        </li>
+                                        <li class="key-factor">
+                                            <h6 class="key-factor__title">Disponibilidad en Steam</h6>
+                                            <p class="key-factor__text">Con sincronización en la nube y logros.</p>
+                                        </li>
+                                    </ul>
+                                </section>
+                            </article></li>
+                    </ul>
+                </section>
+
+                <section class="o-stack">
+                    <h3>Dialog</h3>
+                    <p>Se abre con «Sobre el Proyecto» en la cabecera.</p>
+                </section>
+            </section>
         </main>
         <script type="module" src="js/main.js"></script>
     </body>

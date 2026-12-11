@@ -1,0 +1,43 @@
+@use "../tools/mixins" as *;
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-1) var(--spacing-3);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-container);
+  color: var(--color-on-surface);
+  font-size: var(--typography-label-md-size);
+  line-height: var(--typography-label-md-line-height);
+  font-weight: var(--font-weight-semibold);
+
+  &:has(input) {
+    min-block-size: 2.75rem;
+    cursor: pointer;
+  }
+
+  &:has(input):hover {
+    border-color: var(--color-primary);
+  }
+
+  &:has(:checked) {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  &:has(:focus-visible) {
+    @include focus-ring;
+  }
+
+  &__input {
+    margin: 0;
+    accent-color: var(--color-on-primary);
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+}

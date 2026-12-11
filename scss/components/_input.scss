@@ -1,0 +1,33 @@
+@use "../tools/mixins" as *;
+
+.input {
+  --input-border: var(--color-outline);
+
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding: var(--spacing-2) var(--spacing-3);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-container);
+  color: var(--color-on-surface);
+
+  &:hover {
+    --input-border: var(--color-on-surface-variant);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:user-invalid,
+  &[aria-invalid="true"] {
+    --input-border: var(--color-error);
+
+    border-width: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

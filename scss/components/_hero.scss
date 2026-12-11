@@ -1,0 +1,25 @@
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-6);
+
+  &__subtitle {
+    color: var(--color-on-surface-variant);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  &__label {
+    color: var(--color-on-surface-variant);
+    font-size: var(--typography-label-md-size);
+    line-height: var(--typography-label-md-line-height);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+  }
+
+  &__quick-access {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-4);
+  }
+}

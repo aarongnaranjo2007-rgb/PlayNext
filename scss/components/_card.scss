@@ -1,0 +1,99 @@
+.card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "media media"
+    "title rating"
+    "tags tags"
+    "synopsis synopsis"
+    "factors factors";
+  align-content: start;
+  gap: var(--spacing-4);
+  padding: var(--spacing-6);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  box-shadow: var(--elevation-level-1);
+
+  @container (width >= 48rem) {
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas:
+      "media media factors"
+      "title rating factors"
+      "tags tags factors"
+      "synopsis synopsis factors";
+    column-gap: var(--spacing-6);
+  }
+
+  &__media {
+    grid-area: media;
+    inline-size: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+  }
+
+  &__title {
+    grid-area: title;
+    font-size: var(--typography-heading-1-size);
+    line-height: var(--typography-heading-1-line-height);
+    font-weight: var(--font-weight-semibold);
+    align-self: center;
+    color: var(--color-on-surface);
+  }
+
+  &__rating {
+    grid-area: rating;
+    align-self: center;
+    padding: var(--spacing-1) var(--spacing-2);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-container);
+    color: var(--color-rating);
+    font-size: var(--typography-label-md-size);
+    line-height: var(--typography-label-md-line-height);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  &__tags {
+    grid-area: tags;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-2);
+  }
+
+  &__synopsis {
+    grid-area: synopsis;
+    color: var(--color-on-surface-variant);
+    font-size: var(--typography-body-md-size);
+    line-height: var(--typography-body-md-line-height);
+  }
+
+  &__factors {
+    grid-area: factors;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-content: start;
+    align-items: baseline;
+    gap: var(--spacing-4) var(--spacing-2);
+  }
+
+  &__factors-title {
+    font-size: var(--typography-heading-2-size);
+    line-height: var(--typography-heading-2-line-height);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  &__factors-count {
+    color: var(--color-on-surface-variant);
+    font-size: var(--typography-label-md-size);
+    line-height: var(--typography-label-md-line-height);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  &__factors-list {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: var(--spacing-3);
+  }
+}
