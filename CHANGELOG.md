@@ -183,4 +183,48 @@ Registro de la revisión y documentación del proyecto con IA, organizado por et
 - **Qué conservé:** La configuración de Auto Layout vertical para los botones en 360 px, el ajuste de anchos a `Fill container` para evitar desbordamientos horizontales y la estructura del documento de entrega.
 - **Qué cambié:** Reajusté por mi cuenta la alineación vertical del bloque Hero en el marco móvil, configuré manualmente los enlaces interactivos del prototipo (`figma.com/proto/`) entre las cuatro pantallas y completé los enlaces y comprobaciones reales de mi archivo de Figma en el repositorio.
 
+## Órbita 3 · Uso de IA
 
+### HTML semántico con BEM
+- **Qué pedí:** poner clases BEM a las 9 pantallas.
+- **Qué me devolvió:** cabecera común, `index`, clases en `catalogo`, `registro`, `contacto`, `acceso` y `ficha`, y la sangría de los 9 archivos.
+- **Qué conservé:** la semántica (`fieldset`/`legend`, `article`, `section`, `nav`), los textos de Figma y todos los `id` y `name` que usa mi JavaScript.
+- **Qué cambié:** quité el «Saltar al contenido» que añadió sin que saliera del enunciado, quité los div innecesarios de aquella versión del HTML, elegí las clases en inglés y renombré `hero__actions` a `hero__quick-access` para que coincida con mi Figma.
+
+### Paleta de color propia
+- **Qué pedí:** ayuda para sustituir las escalas de Tailwind, que el profesor señaló en Figma, por un color mío con personalidad gaming.
+- **Qué me devolvió:** escalas generadas en OKLCH y varias galerías de opciones con modo claro y oscuro, con el contraste calculado. Fueron un morado, más de 30 paletas y 4 estilos completos con letra y formas.
+- **Qué conservé:** la V7b (verde botella, crema y coral). La elegí yo, y la idea sale de mi BRIEF: Alex llega cansado (calma) pero no debe cerrar Steam sin jugar (acción en verde).
+- **Qué cambié:** descarté mi morado inicial y todas las demás opciones, y descarté cambiar la tipografía de mi Figma.
+
+### Tokens
+- **Qué pedí:** pasar a CSS las variables de Figma con los mismos nombres y modo oscuro.
+- **Qué me devolvió:** `settings/_tokens.scss` con primitivos y semánticos con `light-dark()`, espaciado y radios en rem, tipografía con altura de línea sin unidad y `clamp()` en el título, y elevación. Antes leyó mis variables, estilos de texto y efectos en Figma.
+- **Qué conservé:** los nombres semánticos de Figma. Solo cambian los primitivos a los que apuntan.
+- **Qué cambié:** añadí `--color-outline`, `--color-rating` y `--color-error`, que no estaban en Figma. Los nombres de la sintaxis de código de Figma estaban mal (`surface` con prefijo, `on-surface` sin sintaxis), así que en el código uso los correctos.
+
+### Ajustes de componentes y maquetación 
+
+- **Qué pedí** Comparar PlayNext con Figma, ajustar los componentes y revisar la distribución en escritorio y móvil. También pedí cotejar las técnicas de CSS con los apuntes.
+- **Qué me devolvió** Una comparación con los mockups y explicaciones sobre la organización de los componentes y el diseño adaptable. También aplicó cambios de HTML y Sass en mi copia local y ajustó el marcado generado de la ficha para que Grid pudiera colocarlo en una o dos columnas.
+- **Qué conservé** La paleta, los tokens, ITCSS, BEM y la consulta de contenedor de la tarjeta.
+- **Qué cambié** Decidí reservar el recuadro de los avisos para los errores y usar tonos que ya estaban en mi paleta para el estado hover. Pedí que los ajustes siguieran las técnicas de los apuntes.
+
+### Logo, portada y miniportadas 
+
+- **Qué pedí** Un prompt para preparar el logo, integrar las dos versiones SVG y buscar imágenes de Helldivers 2 con licencia abierta.
+- **Qué me devolvió** Un prompt para el símbolo y varias fotografías que podía comparar. Una vez elegida la foto, integró en el proyecto el logo y la galería. Añadió las dimensiones y los textos alternativos al código y los créditos de las fotografías a `ORBITA3.md`.
+- **Qué conservé** Los dos SVG que entregué, el tamaño del símbolo en la cabecera y la disposición de tres miniportadas de mi Figma.
+- **Qué cambié** Descarté la primera foto de Helldivers y pedí una toma más frontal para la portada.
+
+### Modo oscuro y validación final 
+
+- **Qué pedí** Revisar las nueve páginas, comprobar el contraste y el movimiento reducido, validar el HTML y probar los recorridos con la API local.
+- **Qué me devolvió** Una revisión del contraste, del movimiento reducido y del HTML. Aplicó los ajustes de contraste y añadió la demostración del diálogo en los dos temas. Validó los nueve HTML con Nu Html Checker y probó Catálogo, Ficha, Registro, Acceso y Contacto con una copia de la base de datos.
+- **Qué conservé** La paleta del proyecto, las transiciones cortas para quien no tenga activado el movimiento reducido y el rol explícito de las listas de contenido sin viñetas para preservar su semántica en Safari.
+- **Qué cambió en el proyecto** La ficha muestra un encabezado durante la carga. El diálogo pasó a un parcial Sass propio y el mensaje de acceso correcto usa la variante de confirmación. `ORBITA3.md` recoge la validación y explica qué pantallas necesitan la API local.
+
+### Comprobaciones de cierre
+
+- Los nueve HTML se validaron localmente con Nu Html Checker y dieron cero errores. Quedaron avisos por `role="list"`, justificados en `ORBITA3.md`.
+- En la revisión final, las nueve páginas se probaron en Firefox a 320, 360, 768 y 1280 px. También se comprobó el modo oscuro y la preferencia de movimiento reducido.
