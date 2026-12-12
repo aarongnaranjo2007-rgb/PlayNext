@@ -1,0 +1,28 @@
+.purchase {
+  --purchase-border-width: 0.0625rem;
+
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-6);
+  margin-right: auto;
+  padding: var(--spacing-4) var(--spacing-6);
+  border: var(--purchase-border-width) solid var(--color-outline-variant);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-container);
+
+  &__price {
+    display: grid;
+    gap: var(--spacing-1);
+    font-size: var(--typography-heading-2-size);
+    line-height: var(--typography-heading-2-line-height);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  &__store {
+    color: var(--color-on-surface-variant);
+    font-size: var(--typography-body-md-size);
+    line-height: var(--typography-body-md-line-height);
+    font-weight: var(--font-weight-regular);
+  }
+}

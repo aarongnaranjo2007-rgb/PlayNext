@@ -1,11 +1,13 @@
 @use "../tools/mixins" as *;
 
 .catalog {
+  --catalog-filter-width: 18rem;
+
   display: grid;
   gap: var(--spacing-6);
 
   @include from($bp-lg) {
-    grid-template-columns: 18rem 1fr;
+    grid-template-columns: var(--catalog-filter-width) minmax(0, 1fr);
     grid-template-rows: auto auto 1fr;
     grid-template-areas:
       "title title"
@@ -28,6 +30,10 @@
   }
 
   &__filters {
+    padding: var(--spacing-4);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-container);
+
     @include from($bp-lg) {
       grid-area: filters;
     }
@@ -37,6 +43,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--spacing-4);
+    min-width: 0;
 
     @include from($bp-lg) {
       grid-area: results;

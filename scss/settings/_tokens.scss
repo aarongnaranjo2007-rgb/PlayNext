@@ -47,8 +47,10 @@
   --color-on-surface: light-dark(var(--cream-950), var(--cream-50));
   --color-on-surface-variant: light-dark(var(--cream-600), var(--cream-300));
   --color-primary: light-dark(var(--green-600), var(--green-400));
+  --color-primary-hover: light-dark(var(--green-700), var(--green-300));
   --color-on-primary: light-dark(var(--white), var(--cream-950));
   --color-secondary-container: light-dark(var(--cream-100), var(--cream-800));
+  --color-secondary-container-hover: light-dark(var(--cream-200), var(--cream-700));
   --color-on-secondary-container: light-dark(var(--cream-900), var(--cream-100));
   --color-tertiary-container: light-dark(var(--coral-50), var(--cream-800));
   --color-on-tertiary-container: light-dark(var(--coral-900), var(--coral-200));
@@ -68,7 +70,7 @@
   --radius-none: 0;
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
-  --radius-full: 9999px;
+  --radius-full: 625rem;
 }
 :root {
   --font-family: "Plus Jakarta Sans", system-ui, sans-serif;

@@ -1,7 +1,33 @@
+@use "../tools/mixins" as *;
+
 .recommendation {
+  --recommendation-width: 63.125rem;
+  --stack-gap: var(--spacing-4);
+
+  padding-block: var(--spacing-4) var(--spacing-8);
+
+  &__title {
+    text-align: center;
+  }
+
   &__actions {
     display: flex;
     flex-wrap: wrap;
     gap: var(--spacing-4);
+
+    @include from($bp-lg) {
+      justify-content: flex-end;
+    }
   }
+
+  &__back {
+    @include from($bp-lg) {
+      margin-right: auto;
+    }
+  }
+}
+
+.card--recommendation {
+  inline-size: min(100%, var(--recommendation-width));
+  align-self: center;
 }

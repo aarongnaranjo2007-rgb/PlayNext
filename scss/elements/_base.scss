@@ -63,7 +63,7 @@ button {
   cursor: pointer;
 
   &:hover {
-    background-color: color-mix(in oklch, var(--color-secondary-container), var(--color-on-surface) 8%);
+    background-color: var(--color-secondary-container-hover);
   }
 
   &:focus-visible {

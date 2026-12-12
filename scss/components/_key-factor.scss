@@ -1,12 +1,29 @@
 .key-factor {
   display: grid;
-  gap: var(--spacing-1);
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--spacing-1) var(--spacing-3);
   padding: var(--spacing-3);
   border: 1px solid var(--color-outline-variant);
   border-radius: var(--radius-sm);
   background-color: var(--color-surface-container);
 
+  &::before {
+    content: "";
+    grid-area: 1 / 1 / span 2;
+    inline-size: var(--spacing-12);
+    aspect-ratio: 1;
+    border-radius: var(--radius-sm);
+    background: var(--cream-200) url("../img/gamepad.svg") center no-repeat;
+  }
+
+  &__title,
+  &__text {
+    grid-column: 2;
+  }
+
   &__title {
+    margin: 0;
     color: var(--color-on-surface);
     font-size: var(--typography-body-md-size);
     line-height: var(--typography-body-md-line-height);

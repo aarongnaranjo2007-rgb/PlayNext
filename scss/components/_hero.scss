@@ -1,8 +1,24 @@
-.hero {
+@use "../tools/mixins" as *;
+
+.home {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  min-height: 100dvh;
+}
+
+.hero {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: var(--spacing-6);
+  text-align: center;
+
+  &__heading {
+    display: grid;
+    gap: var(--spacing-2);
+  }
 
   &__subtitle {
     color: var(--color-on-surface-variant);
@@ -19,7 +35,14 @@
 
   &__quick-access {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: center;
     gap: var(--spacing-4);
+
+    @include from($bp-md) {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
   }
 }

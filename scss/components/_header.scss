@@ -1,6 +1,9 @@
 @use "../tools/mixins" as *;
 
 .header {
+  --header-mark-size: 2.5rem;
+  --header-link-min-height: 2.75rem;
+
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -11,16 +14,29 @@
   background-color: var(--color-surface);
 
   @include from($bp-md) {
+    --header-link-min-height: var(--header-mark-size);
+
     gap: var(--spacing-6);
     padding-inline: var(--spacing-8);
   }
 
   &__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-4);
     font-size: var(--typography-heading-2-size);
     line-height: var(--typography-heading-2-line-height);
     font-weight: var(--font-weight-semibold);
     color: var(--color-on-surface);
     text-decoration: none;
+
+    &::before {
+      content: "";
+      inline-size: var(--header-mark-size);
+      block-size: var(--header-mark-size);
+      border-radius: var(--radius-sm);
+      background-color: var(--color-primary);
+    }
 
     &:focus-visible {
       @include focus-ring;
@@ -41,7 +57,7 @@
   &__link {
     display: inline-flex;
     align-items: center;
-    min-block-size: 2.75rem;
+    min-block-size: var(--header-link-min-height);
     padding: 0;
     border: 0;
     background: none;

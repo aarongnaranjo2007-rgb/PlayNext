@@ -2,17 +2,19 @@
 
 .button {
   --button-bg: var(--color-primary);
-  --button-bg-hover: color-mix(in oklch, var(--color-primary), var(--color-on-surface) 15%);
+  --button-bg-hover: var(--color-primary-hover);
   --button-fg: var(--color-on-primary);
   --button-border: var(--color-primary);
+  --button-min-height: 3.5rem;
+  --button-border-width: 0.0625rem;
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--spacing-2);
-  min-block-size: 2.75rem;
-  padding: var(--spacing-3) var(--spacing-6);
-  border: 1px solid var(--button-border);
+  min-block-size: var(--button-min-height);
+  padding: calc(var(--spacing-4) - var(--button-border-width)) var(--spacing-6);
+  border: var(--button-border-width) solid var(--button-border);
   border-radius: var(--radius-sm);
   background-color: var(--button-bg);
   color: var(--button-fg);
@@ -37,14 +39,36 @@
 
   &:disabled,
   &[aria-disabled="true"] {
-    opacity: 0.5;
+    --button-bg: var(--color-secondary-container);
+    --button-fg: var(--color-on-surface-variant);
+    --button-border: var(--color-outline-variant);
+
+    background-color: var(--button-bg);
     box-shadow: none;
     cursor: not-allowed;
   }
 
+  &--forward::after,
+  &--back::before {
+    content: "";
+    flex: 0 0 var(--spacing-6);
+    aspect-ratio: 1;
+    background: var(--button-icon-surface, transparent) var(--button-icon) center no-repeat;
+    border-radius: var(--radius-sm);
+  }
+
+  &--forward {
+    --button-icon: url("../img/arrow-right.svg");
+  }
+
+  &--back {
+    --button-icon: url("../img/arrow-left.svg");
+    --button-icon-surface: light-dark(transparent, var(--cream-200));
+  }
+
   &--secondary {
     --button-bg: var(--color-secondary-container);
-    --button-bg-hover: color-mix(in oklch, var(--color-secondary-container), var(--color-on-surface) 8%);
+    --button-bg-hover: var(--color-secondary-container-hover);
     --button-fg: var(--color-on-secondary-container);
     --button-border: var(--color-outline-variant);
   }

@@ -77,21 +77,52 @@ export function pintarFicha(juego, generos) {
   const titulo = document.createElement("h1");
   titulo.textContent = juego.titulo;
 
+  const resumen = document.createElement("section");
+  resumen.className = "game-detail__summary";
+  const encabezado = document.createElement("header");
+  encabezado.className = "game-detail__heading";
+
   const valoracion = document.createElement("p");
+  valoracion.className = "game-detail__rating";
   valoracion.textContent = juego.valoracion + " / 5";
+  encabezado.append(titulo, valoracion);
 
-  const listaGeneros = document.createElement("p");
-  listaGeneros.textContent = nombresGeneros(juego, generos);
-
-  const duracion = document.createElement("p");
-  duracion.textContent = juego.duracionTexto;
+  const etiquetas = document.createElement("ul");
+  etiquetas.className = "game-detail__tags";
+  etiquetas.setAttribute("role", "list");
+  const generosDelJuego = nombresGeneros(juego, generos);
+  const etiquetasDelJuego = generosDelJuego ? generosDelJuego.split(", ") : [];
+  etiquetasDelJuego.push(juego.duracionTexto);
+  for (const etiqueta of etiquetasDelJuego) {
+    const item = crearElemento("li", etiqueta);
+    item.className = "chip";
+    etiquetas.appendChild(item);
+  }
 
   const sinopsis = document.createElement("p");
   sinopsis.textContent = juego.sinopsis;
 
+  const compra = document.createElement("section");
+  compra.className = "purchase";
+  compra.setAttribute("aria-label", "Precio y tienda");
   const precio = document.createElement("p");
-  precio.textContent = juego.precio.toFixed(2) + " € en " + juego.tienda;
+  precio.className = "purchase__price";
+  precio.textContent = juego.precio.toFixed(2) + " €";
+  const tienda = crearElemento("span", "en " + juego.tienda);
+  tienda.className = "purchase__store";
+  precio.appendChild(tienda);
+  compra.appendChild(precio);
+  resumen.append(encabezado, etiquetas, sinopsis, compra);
 
+  const galeria = document.createElement("figure");
+  galeria.className = "game-detail__gallery";
+  galeria.setAttribute("aria-hidden", "true");
+  const portada = document.createElement("span");
+  portada.className = "game-detail__cover";
+  galeria.appendChild(portada);
+
+  const datos = document.createElement("section");
+  datos.className = "game-detail__technical";
   const tecnicos = document.createElement("h2");
   tecnicos.textContent = "Datos técnicos";
 
@@ -110,7 +141,10 @@ export function pintarFicha(juego, generos) {
 
   const espacio = document.createElement("p");
   espacio.textContent = "Espacio: " + juego.espacio;
+  datos.append(tecnicos, jugadores, plataforma, compatibilidad, modos, espacio);
 
+  const detalles = document.createElement("section");
+  detalles.className = "game-detail__requirements";
   const tituloRequisitos = document.createElement("h2");
   tituloRequisitos.textContent = "Requisitos y detalles";
 
@@ -121,20 +155,8 @@ export function pintarFicha(juego, generos) {
     requisitos.appendChild(item);
   }
 
-  ficha.appendChild(titulo);
-  ficha.appendChild(valoracion);
-  ficha.appendChild(listaGeneros);
-  ficha.appendChild(duracion);
-  ficha.appendChild(sinopsis);
-  ficha.appendChild(precio);
-  ficha.appendChild(tecnicos);
-  ficha.appendChild(jugadores);
-  ficha.appendChild(plataforma);
-  ficha.appendChild(compatibilidad);
-  ficha.appendChild(modos);
-  ficha.appendChild(espacio);
-  ficha.appendChild(tituloRequisitos);
-  ficha.appendChild(requisitos);
+  detalles.append(tituloRequisitos, requisitos);
+  ficha.append(resumen, galeria, datos, detalles);
 }
 
 export function hayFicha() {

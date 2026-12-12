@@ -1,9 +1,85 @@
+@use "../tools/mixins" as *;
+
 .game-detail {
+  --container-max: 76rem;
+
+  @include from($bp-lg) {
+    --container-gutter: var(--spacing-8);
+  }
+
   &__info {
     display: grid;
-    gap: var(--spacing-3);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "summary"
+      "gallery"
+      "technical"
+      "requirements";
+    align-items: start;
+    gap: var(--spacing-4) var(--spacing-6);
     padding: 0;
     border: 0;
     background: none;
+
+    @include from($bp-lg) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-areas:
+        "gallery summary"
+        "technical requirements";
+    }
+
+  }
+
+  &__summary {
+    grid-area: summary;
+    display: grid;
+    gap: var(--spacing-4);
+  }
+
+  &__heading,
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-2);
+    margin: 0;
+  }
+
+  &__heading {
+    justify-content: space-between;
+  }
+
+  &__rating {
+    color: var(--color-rating);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  &__gallery {
+    grid-area: gallery;
+    margin: 0;
+  }
+
+  &__cover {
+    display: block;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-md);
+    background-color: var(--color-secondary-container);
+  }
+
+  &__technical,
+  &__requirements {
+    display: grid;
+    gap: var(--spacing-3);
+    padding: var(--spacing-4);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-container);
+  }
+
+  &__technical {
+    grid-area: technical;
+  }
+
+  &__requirements {
+    grid-area: requirements;
   }
 }

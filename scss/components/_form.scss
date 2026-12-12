@@ -1,8 +1,33 @@
+@use "../tools/mixins" as *;
+
+.form-page {
+  display: grid;
+  gap: var(--spacing-6);
+  align-items: start;
+
+  @include from($bp-lg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--spacing-8);
+  }
+
+  &__title {
+    grid-column: 1 / -1;
+  }
+
+  &--single {
+    --container-max: 36rem;
+
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .form {
+  --form-max-width: 36rem;
+
   display: flex;
   flex-direction: column;
   gap: var(--spacing-6);
-  max-inline-size: 36rem;
+  max-width: var(--form-max-width);
 
   &__group {
     min-inline-size: 0;

@@ -1,12 +1,6 @@
 .alert {
-  --alert-accent: var(--color-on-surface-variant);
-
   margin: 0;
-  padding: var(--spacing-3) var(--spacing-4);
-  border-inline-start: 4px solid var(--alert-accent);
-  border-radius: var(--radius-sm);
-  background-color: var(--color-surface-container);
-  color: var(--color-on-surface);
+  color: var(--color-on-surface-variant);
   font-size: var(--typography-body-md-size);
   line-height: var(--typography-body-md-line-height);
 
@@ -15,13 +9,14 @@
   }
 
   &--success {
-    --alert-accent: var(--color-primary);
+    color: var(--color-primary);
   }
 
   &--error {
-    --alert-accent: var(--color-error);
-
-    color: var(--color-error);
+    padding: var(--spacing-3) var(--spacing-4);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-tertiary-container);
+    color: var(--color-on-tertiary-container);
     font-weight: var(--font-weight-semibold);
   }
 }

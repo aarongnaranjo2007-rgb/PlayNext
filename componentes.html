@@ -31,11 +31,11 @@
 
                 <section class="o-stack">
                     <h3>Button</h3>
-                    <p>Variantes Primary y Secundary. Pasa el ratón (hover) o usa Tab (foco) para ver los estados.</p>
+                    <p>Variantes primaria y secundaria. Pasa el ratón (hover) o usa Tab (foco) para ver los estados.</p>
                     <p class="o-cluster">
-                        <button class="button button--primary" type="button">Primario</button>
-                        <button class="button button--secondary" type="button">Secundario</button>
-                        <button class="button button--primary" type="button" disabled>Desactivado</button>
+                        <button class="button button--primary button--forward" type="button">Primario</button>
+                        <button class="button button--secondary button--back" type="button">Secundario</button>
+                        <button class="button button--primary button--forward" type="button" disabled>Desactivado</button>
                         <a class="button button--primary" href="preferencias.html">Enlace con aspecto de botón</a>
                     </p>
                 </section>
@@ -83,8 +83,11 @@
                     <h3>Card y Factor Clave</h3>
                     <p>La misma tarjeta en un hueco ancho (dos columnas) y en huecos estrechos (una columna): container query.</p>
                     <article class="card">
-                        <h4 class="card__title">HELLDIVERS 2</h4>
-                        <p class="card__rating">4.7 / 5</p>
+                        <span class="card__media" aria-hidden="true"></span>
+                        <header class="card__heading">
+                            <h4 class="card__title">HELLDIVERS 2</h4>
+                            <p class="card__rating">4.7 / 5</p>
+                        </header>
                         <ul class="card__tags" role="list">
                             <li class="chip">Acción</li>
                             <li class="chip">Cooperativo</li>
@@ -107,8 +110,11 @@
                     </article>
                     <ul class="o-grid" role="list">
                         <li><article class="card">
-                                <h4 class="card__title">Estrecha 1</h4>
-                                <p class="card__rating">4.7 / 5</p>
+                                <span class="card__media" aria-hidden="true"></span>
+                                <header class="card__heading">
+                                    <h4 class="card__title">Estrecha 1</h4>
+                                    <p class="card__rating">4.7 / 5</p>
+                                </header>
                                 <ul class="card__tags" role="list">
                                     <li class="chip">Acción</li>
                                     <li class="chip">Cooperativo</li>
@@ -130,8 +136,11 @@
                                 </section>
                             </article></li>
                         <li><article class="card">
-                                <h4 class="card__title">Estrecha 2</h4>
-                                <p class="card__rating">4.7 / 5</p>
+                                <span class="card__media" aria-hidden="true"></span>
+                                <header class="card__heading">
+                                    <h4 class="card__title">Estrecha 2</h4>
+                                    <p class="card__rating">4.7 / 5</p>
+                                </header>
                                 <ul class="card__tags" role="list">
                                     <li class="chip">Acción</li>
                                     <li class="chip">Cooperativo</li>
@@ -156,6 +165,14 @@
                 </section>
 
                 <section class="o-stack">
+                    <h3>Bloque de compra</h3>
+                    <article class="purchase">
+                        <p class="purchase__price">39,99 € <span class="purchase__store">en Steam</span></p>
+                        <button class="button button--primary button--forward" type="button">Jugar en Steam</button>
+                    </article>
+                </section>
+
+                <section class="o-stack">
                     <h3>Dialog</h3>
                     <p>Se abre con «Sobre el Proyecto» en la cabecera.</p>
                 </section>
@@ -166,11 +183,11 @@
 
                 <section class="o-stack">
                     <h3>Button</h3>
-                    <p>Variantes Primary y Secundary. Pasa el ratón (hover) o usa Tab (foco) para ver los estados.</p>
+                    <p>Variantes primaria y secundaria. Pasa el ratón (hover) o usa Tab (foco) para ver los estados.</p>
                     <p class="o-cluster">
-                        <button class="button button--primary" type="button">Primario</button>
-                        <button class="button button--secondary" type="button">Secundario</button>
-                        <button class="button button--primary" type="button" disabled>Desactivado</button>
+                        <button class="button button--primary button--forward" type="button">Primario</button>
+                        <button class="button button--secondary button--back" type="button">Secundario</button>
+                        <button class="button button--primary button--forward" type="button" disabled>Desactivado</button>
                         <a class="button button--primary" href="preferencias.html">Enlace con aspecto de botón</a>
                     </p>
                 </section>
@@ -218,8 +235,11 @@
                     <h3>Card y Factor Clave</h3>
                     <p>La misma tarjeta en un hueco ancho (dos columnas) y en huecos estrechos (una columna): container query.</p>
                     <article class="card">
-                        <h4 class="card__title">HELLDIVERS 2</h4>
-                        <p class="card__rating">4.7 / 5</p>
+                        <span class="card__media" aria-hidden="true"></span>
+                        <header class="card__heading">
+                            <h4 class="card__title">HELLDIVERS 2</h4>
+                            <p class="card__rating">4.7 / 5</p>
+                        </header>
                         <ul class="card__tags" role="list">
                             <li class="chip">Acción</li>
                             <li class="chip">Cooperativo</li>
@@ -242,8 +262,11 @@
                     </article>
                     <ul class="o-grid" role="list">
                         <li><article class="card">
-                                <h4 class="card__title">Estrecha 1</h4>
-                                <p class="card__rating">4.7 / 5</p>
+                                <span class="card__media" aria-hidden="true"></span>
+                                <header class="card__heading">
+                                    <h4 class="card__title">Estrecha 1</h4>
+                                    <p class="card__rating">4.7 / 5</p>
+                                </header>
                                 <ul class="card__tags" role="list">
                                     <li class="chip">Acción</li>
                                     <li class="chip">Cooperativo</li>
@@ -265,8 +288,11 @@
                                 </section>
                             </article></li>
                         <li><article class="card">
-                                <h4 class="card__title">Estrecha 2</h4>
-                                <p class="card__rating">4.7 / 5</p>
+                                <span class="card__media" aria-hidden="true"></span>
+                                <header class="card__heading">
+                                    <h4 class="card__title">Estrecha 2</h4>
+                                    <p class="card__rating">4.7 / 5</p>
+                                </header>
                                 <ul class="card__tags" role="list">
                                     <li class="chip">Acción</li>
                                     <li class="chip">Cooperativo</li>
@@ -288,6 +314,14 @@
                                 </section>
                             </article></li>
                     </ul>
+                </section>
+
+                <section class="o-stack">
+                    <h3>Bloque de compra</h3>
+                    <article class="purchase">
+                        <p class="purchase__price">39,99 € <span class="purchase__store">en Steam</span></p>
+                        <button class="button button--primary button--forward" type="button">Jugar en Steam</button>
+                    </article>
                 </section>
 
                 <section class="o-stack">

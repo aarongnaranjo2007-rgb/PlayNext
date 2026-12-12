@@ -1,8 +1,12 @@
 @use "../tools/mixins" as *;
 
 .chip {
+  --chip-min-height: 1.8125rem;
+
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-block-size: var(--chip-min-height);
   gap: var(--spacing-2);
   padding: var(--spacing-1) var(--spacing-3);
   border: 1px solid var(--color-outline-variant);

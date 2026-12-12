@@ -23,11 +23,14 @@
             </nav>
         </header>
         <main class="recommendation o-container o-stack o-stack--lg">
-            <h1>Te recomendamos este juego para hoy</h1>
+            <h1 class="recommendation__title">Te recomendamos este juego para hoy</h1>
 
-            <article class="card">
-                <h2 class="card__title">HELLDIVERS 2</h2>
-                <p class="card__rating">4.7 / 5</p>
+            <article class="card card--recommendation">
+                <span class="card__media" aria-hidden="true"></span>
+                <header class="card__heading">
+                    <h2 class="card__title">HELLDIVERS 2</h2>
+                    <p class="card__rating">4.7 / 5</p>
+                </header>
                 <ul class="card__tags" role="list">
                     <li class="chip">Acción</li>
                     <li class="chip">Cooperativo</li>
@@ -57,7 +60,7 @@
             </article>
 
             <nav class="recommendation__actions" aria-label="Acciones de la recomendación">
-                <a class="button button--secondary" href="preferencias.html">Modificar mis filtros</a>
+                <a class="button button--secondary recommendation__back" href="preferencias.html">Modificar mis filtros</a>
                 <a class="button button--secondary" href="recomendacion.html">Probar con otro juego</a>
                 <a class="button button--primary" href="ficha.html?id=helldivers-2">Ver detalles del juego</a>
             </nav>

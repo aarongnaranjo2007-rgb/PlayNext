@@ -1,12 +1,12 @@
 .card {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
-    "media media"
-    "title rating"
-    "tags tags"
-    "synopsis synopsis"
-    "factors factors";
+    "media"
+    "heading"
+    "tags"
+    "synopsis"
+    "factors";
   align-content: start;
   gap: var(--spacing-4);
   padding: var(--spacing-6);
@@ -16,13 +16,13 @@
   box-shadow: var(--elevation-level-1);
 
   @container (width >= 48rem) {
-    grid-template-columns: 1fr auto 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: auto auto auto 1fr;
     grid-template-areas:
-      "media media factors"
-      "title rating factors"
-      "tags tags factors"
-      "synopsis synopsis factors";
+      "media factors"
+      "heading factors"
+      "tags factors"
+      "synopsis factors";
     column-gap: var(--spacing-6);
   }
 
@@ -32,20 +32,29 @@
     aspect-ratio: 16 / 9;
     object-fit: cover;
     border-radius: var(--radius-md);
+    background-color: var(--color-secondary-container);
+  }
+
+  &__heading {
+    grid-area: heading;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-2);
   }
 
   &__title {
-    grid-area: title;
     font-size: var(--typography-heading-1-size);
     line-height: var(--typography-heading-1-line-height);
     font-weight: var(--font-weight-semibold);
-    align-self: center;
     color: var(--color-on-surface);
   }
 
   &__rating {
-    grid-area: rating;
-    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-1);
     padding: var(--spacing-1) var(--spacing-2);
     border-radius: var(--radius-sm);
     background-color: var(--color-surface-container);
@@ -53,6 +62,14 @@
     font-size: var(--typography-label-md-size);
     line-height: var(--typography-label-md-line-height);
     font-weight: var(--font-weight-semibold);
+
+    &::before {
+      content: "";
+      inline-size: var(--spacing-6);
+      aspect-ratio: 1;
+      border-radius: var(--radius-sm);
+      background: light-dark(transparent, var(--cream-200)) url("../img/star.svg") center no-repeat;
+    }
   }
 
   &__tags {
@@ -72,13 +89,14 @@
   &__factors {
     grid-area: factors;
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-content: start;
     align-items: baseline;
     gap: var(--spacing-4) var(--spacing-2);
   }
 
   &__factors-title {
+    margin: 0;
     font-size: var(--typography-heading-2-size);
     line-height: var(--typography-heading-2-line-height);
     font-weight: var(--font-weight-semibold);
