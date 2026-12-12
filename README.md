@@ -2,7 +2,7 @@
 
 **Aplicación publicada:** https://aarongnaranjo2007-rgb.github.io/PlayNext/
 
-> Desde el Hito 3 los datos vienen de json-server en local, así que la versión publicada muestra el aviso de error de conexión. Para verla completa, sigue «Cómo ejecutarlo».
+> En la demo pública se pueden consultar el catálogo y las fichas con datos de ejemplo. Para probar Registro, Contacto y Acceso con la API local, sigue «Cómo ejecutarlo».
 
 Proyecto individual para Diseño de Interfaces Web y Desarrollo Web en Entorno Cliente: investigación, diseño y desarrollo de PlayNext, una aplicación que ayuda a elegir a qué videojuego jugar.
 
@@ -94,7 +94,7 @@ Ordenado por prioridad. Primero la base, después el recorrido de la persona pri
 | 28 | Recordar los datos de contacto | Tras enviar un mensaje, al volver a Contacto el nombre y el correo aparecen rellenados. | Hito 2 |
 | 29 | Buscador del catálogo | Al escribir, el listado se actualiza con los juegos que contienen el texto; si no hay ninguno, aparece el mensaje de lista vacía. | Hito 3 |
 | 30 | Ayuda desde fichero de texto | La ventana «Sobre el proyecto» carga `ayuda.txt`; si falla, muestra un aviso. | Hito 3 |
-| 31 | Inicio de sesión simulado | Con `alex` / `alex@ejemplo.com` se entra; con datos que no existen sale un error junto al formulario, sin `alert`. | Hito 3 |
+| 31 | Inicio de sesión simulado | Con `alex` / `alex@ejemplo.com ` se entra; con datos que no existen sale un error junto al formulario, sin `alert`. | Hito 3 |
 | 32 | Cabecera con sesión | Al entrar o salir, la cabecera cambia entre «Acceder» y «Hola, usuario» + «Cerrar sesión» sin recargar. | Hito 3 |
 | 33 | Usuarios según la sesión | Sin sesión no hay botones en la lista; con sesión solo puedes editar o borrar tu usuario, y al editar no se pide contraseña. | Hito 3 |
 

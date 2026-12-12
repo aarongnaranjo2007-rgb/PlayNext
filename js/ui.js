@@ -9,6 +9,32 @@ function nombresGeneros(juego, generos) {
   return nombres.join(", ");
 }
 
+function crearImagen({ src, alt = "", ancho, alto }, clase) {
+  const imagen = document.createElement("img");
+  imagen.className = clase;
+  imagen.src = src;
+  imagen.alt = alt;
+  imagen.width = ancho;
+  imagen.height = alto;
+  return imagen;
+}
+
+function crearPortada(juego, clase) {
+  if (!juego.portada || !juego.portadaAncho || !juego.portadaAlto) {
+    return null;
+  }
+
+  return crearImagen(
+    {
+      src: juego.portada,
+      alt: juego.portadaAlt ?? "",
+      ancho: juego.portadaAncho,
+      alto: juego.portadaAlto,
+    },
+    clase,
+  );
+}
+
 export function crearTarjeta(juego, generos) {
   const li = document.createElement("li");
   const articulo = document.createElement("article");
@@ -29,6 +55,12 @@ export function crearTarjeta(juego, generos) {
   const enlace = document.createElement("a");
   enlace.textContent = "Ver detalles";
   enlace.href = "ficha.html?id=" + juego.id;
+
+  const portada = crearPortada(juego, "card__thumbnail");
+  if (portada) {
+    portada.loading = "lazy";
+    articulo.appendChild(portada);
+  }
 
   articulo.appendChild(titulo);
   articulo.appendChild(valoracion);
@@ -69,7 +101,9 @@ export function pintarFicha(juego, generos) {
 
   if (!juego) {
     const aviso = document.createElement("h1");
+    aviso.className = "game-detail__fallback";
     aviso.textContent = "Juego no encontrado";
+    ficha.textContent = "";
     ficha.appendChild(aviso);
     return;
   }
@@ -77,7 +111,7 @@ export function pintarFicha(juego, generos) {
   const titulo = document.createElement("h1");
   titulo.textContent = juego.titulo;
 
-  const resumen = document.createElement("section");
+  const resumen = document.createElement("div");
   resumen.className = "game-detail__summary";
   const encabezado = document.createElement("header");
   encabezado.className = "game-detail__heading";
@@ -116,10 +150,32 @@ export function pintarFicha(juego, generos) {
 
   const galeria = document.createElement("figure");
   galeria.className = "game-detail__gallery";
-  galeria.setAttribute("aria-hidden", "true");
-  const portada = document.createElement("span");
-  portada.className = "game-detail__cover";
-  galeria.appendChild(portada);
+  const portada = crearPortada(juego, "game-detail__cover");
+  if (portada) {
+    galeria.appendChild(portada);
+  } else {
+    const marcador = document.createElement("span");
+    marcador.className = "game-detail__cover";
+    marcador.setAttribute("aria-hidden", "true");
+    galeria.appendChild(marcador);
+  }
+
+  if (juego.miniportadas?.length) {
+    const miniportadas = document.createElement("ul");
+    miniportadas.className = "game-detail__thumbnails";
+    miniportadas.setAttribute("role", "list");
+    miniportadas.setAttribute("aria-label", "Más imágenes del juego");
+
+    for (const foto of juego.miniportadas) {
+      const item = document.createElement("li");
+      const imagen = crearImagen(foto, "game-detail__thumbnail");
+      imagen.loading = "lazy";
+      item.appendChild(imagen);
+      miniportadas.appendChild(item);
+    }
+
+    galeria.appendChild(miniportadas);
+  }
 
   const datos = document.createElement("section");
   datos.className = "game-detail__technical";
@@ -156,6 +212,7 @@ export function pintarFicha(juego, generos) {
   }
 
   detalles.append(tituloRequisitos, requisitos);
+  ficha.textContent = "";
   ficha.append(resumen, galeria, datos, detalles);
 }
 
@@ -176,8 +233,11 @@ function crearElemento(etiqueta, texto) {
 
 export function iniciarModal(alAbrir) {
   const dialogo = document.createElement("dialog");
+  dialogo.className = "project-dialog";
+  dialogo.setAttribute("aria-labelledby", "titulo-dialogo");
 
   const titulo = crearElemento("h2", "Sobre PlayNext");
+  titulo.id = "titulo-dialogo";
 
   const cerrar = crearElemento("button", "Cerrar");
   cerrar.type = "button";
@@ -189,9 +249,9 @@ export function iniciarModal(alAbrir) {
   );
 
   const comoUsar = crearElemento("h3", "Cómo usar PlayNext");
-  const ayuda = crearElemento("p", "");
+  const ayuda = document.createElement("div");
   ayuda.id = "ayuda-texto";
-  ayuda.style.whiteSpace = "pre-line";
+  ayuda.className = "project-dialog__help";
 
   const entendido = crearElemento("button", "Entendido");
   entendido.type = "button";
@@ -205,11 +265,20 @@ export function iniciarModal(alAbrir) {
   dialogo.appendChild(entendido);
   document.body.appendChild(dialogo);
 
-  const abrir = document.querySelector("header button");
-  abrir.addEventListener("click", () => {
+  function abrirDialogo(evento) {
+    const tema = evento.currentTarget.dataset.dialogTheme;
+    dialogo.className = "project-dialog";
+    if (tema) {
+      dialogo.classList.add("project-dialog--" + tema);
+    }
     dialogo.showModal();
     alAbrir();
-  });
+  }
+
+  document.querySelector("header button").addEventListener("click", abrirDialogo);
+  for (const boton of document.querySelectorAll("[data-dialog-theme]")) {
+    boton.addEventListener("click", abrirDialogo);
+  }
   cerrar.addEventListener("click", () => dialogo.close());
   entendido.addEventListener("click", () => dialogo.close());
 }
@@ -598,7 +667,11 @@ export function pintarSesion(sesion, alCerrar) {
 
   if (sesion === null) {
     const enlace = crearElemento("a", "Acceder");
+    enlace.className = "header__link";
     enlace.href = "acceso.html";
+    if (location.pathname.endsWith("/acceso.html")) {
+      enlace.setAttribute("aria-current", "page");
+    }
     zona.appendChild(enlace);
     return;
   }
@@ -606,6 +679,7 @@ export function pintarSesion(sesion, alCerrar) {
   const saludo = crearElemento("span", "Hola, " + sesion.usuario + " ");
 
   const boton = crearElemento("button", "Cerrar sesión");
+  boton.className = "header__link";
   boton.type = "button";
   boton.addEventListener("click", alCerrar);
 

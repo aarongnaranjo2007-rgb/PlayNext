@@ -1,0 +1,34 @@
+.project-dialog {
+  --dialog-max-width: 32rem;
+  --dialog-backdrop: rgb(0 0 0 / 50%);
+
+  inline-size: min(100% - 2 * var(--spacing-4), var(--dialog-max-width));
+  padding: var(--spacing-6);
+  border: 0;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-container);
+  color: var(--color-on-surface);
+  box-shadow: var(--elevation-level-2);
+
+  &[open] {
+    display: grid;
+    gap: var(--spacing-3);
+  }
+
+  &::backdrop {
+    background-color: var(--dialog-backdrop);
+  }
+
+  &__help {
+    display: grid;
+    gap: var(--spacing-3);
+  }
+
+  &--light {
+    color-scheme: light;
+  }
+
+  &--dark {
+    color-scheme: dark;
+  }
+}

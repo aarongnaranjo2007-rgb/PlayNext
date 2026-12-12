@@ -1,4 +1,5 @@
 import {
+  esDemoPublica,
   crear,
   obtenerTodos,
   obtenerPorId,
@@ -33,6 +34,22 @@ import {
 import { reglasRegistro, reglasContacto, reglasAcceso } from "./validacion.js";
 
 iniciarModal(cargarAyuda);
+
+if (esDemoPublica) {
+  const formulario = document.querySelector(
+    "#form-contacto, #form-registro, #form-acceso",
+  );
+  if (formulario) {
+    for (const control of formulario.elements) {
+      control.disabled = true;
+    }
+    const aviso = formulario.querySelector(".alert");
+    aviso.className = "alert";
+    aviso.setAttribute("role", "status");
+    aviso.textContent =
+      "Este formulario se puede probar con la API local. La demo pública es de solo lectura.";
+  }
+}
 
 iniciarFormulario("form-contacto", reglasContacto, async (formulario) => {
   const aviso = document.querySelector("#error-guardar-mensaje");
@@ -104,7 +121,7 @@ iniciarLista("lista-usuarios", async (accion, id) => {
 
 async function cargarUsuarios() {
   const estado = document.querySelector("#estado-usuarios");
-  if (!estado) {
+  if (!estado || esDemoPublica) {
     return;
   }
 
@@ -138,7 +155,7 @@ iniciarLista("lista-mensajes", async (accion, id) => {
 
 async function cargarMensajes() {
   const estado = document.querySelector("#estado-mensajes");
-  if (!estado) {
+  if (!estado || esDemoPublica) {
     return;
   }
 
@@ -206,7 +223,13 @@ async function cargarAyuda() {
   const ayuda = document.querySelector("#ayuda-texto");
   ayuda.textContent = "Cargando ayuda…";
   try {
-    ayuda.textContent = await obtenerTexto("ayuda.txt");
+    const texto = await obtenerTexto("ayuda.txt");
+    ayuda.textContent = "";
+    for (const bloque of texto.trim().split(/\r?\n\s*\r?\n/)) {
+      const parrafo = document.createElement("p");
+      parrafo.textContent = bloque;
+      ayuda.appendChild(parrafo);
+    }
   } catch {
     ayuda.textContent = "No se ha podido cargar la ayuda. Inténtalo más tarde.";
   }
@@ -214,6 +237,8 @@ async function cargarAyuda() {
 
 iniciarFormulario("form-acceso", reglasAcceso, async (formulario) => {
   const aviso = document.querySelector("#error-acceso");
+  aviso.className = "alert alert--error";
+  aviso.setAttribute("role", "alert");
   aviso.textContent = "";
   try {
     const parametros = new URLSearchParams();
@@ -232,6 +257,8 @@ iniciarFormulario("form-acceso", reglasAcceso, async (formulario) => {
       }),
     );
     actualizarSesion();
+    aviso.className = "alert alert--success";
+    aviso.setAttribute("role", "status");
     aviso.textContent = "Sesión iniciada como " + encontrados[0].usuario + ".";
     return true;
   } catch {

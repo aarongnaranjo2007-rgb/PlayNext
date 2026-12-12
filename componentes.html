@@ -11,9 +11,13 @@
     </head>
     <body>
         <header class="header">
-            <a class="header__brand" href="index.html">PlayNext</a>
+            <a class="header__brand" href="index.html">
+                <img class="header__logo header__logo--light" src="img/playnext-logo-light.svg" alt="" width="40" height="40">
+                <img class="header__logo header__logo--dark" src="img/playnext-logo-dark.svg" alt="" width="40" height="40">
+                PlayNext
+            </a>
             <nav class="header__nav" aria-label="Principal">
-                <ul class="header__list" role="list">
+                <ul class="header__list">
                     <li><a class="header__link" href="catalogo.html">Explorar Catálogo</a></li>
                     <li><a class="header__link" href="registro.html">Registro</a></li>
                     <li><a class="header__link" href="contacto.html">Contacto</a></li>
@@ -83,7 +87,7 @@
                     <h3>Card y Factor Clave</h3>
                     <p>La misma tarjeta en un hueco ancho (dos columnas) y en huecos estrechos (una columna): container query.</p>
                     <article class="card">
-                        <span class="card__media" aria-hidden="true"></span>
+                        <img class="card__media" src="img/helldivers-2.jpg" alt="Cosplay de Helldivers con armadura negra y amarilla" width="960" height="730">
                         <header class="card__heading">
                             <h4 class="card__title">HELLDIVERS 2</h4>
                             <p class="card__rating">4.7 / 5</p>
@@ -166,15 +170,15 @@
 
                 <section class="o-stack">
                     <h3>Bloque de compra</h3>
-                    <article class="purchase">
+                    <section class="purchase" aria-label="Ejemplo de precio y tienda">
                         <p class="purchase__price">39,99 € <span class="purchase__store">en Steam</span></p>
                         <button class="button button--primary button--forward" type="button">Jugar en Steam</button>
-                    </article>
+                    </section>
                 </section>
 
                 <section class="o-stack">
                     <h3>Dialog</h3>
-                    <p>Se abre con «Sobre el Proyecto» en la cabecera.</p>
+                    <p><button class="button button--secondary" type="button" data-dialog-theme="light">Abrir «Sobre el Proyecto»</button></p>
                 </section>
             </section>
 
@@ -235,7 +239,7 @@
                     <h3>Card y Factor Clave</h3>
                     <p>La misma tarjeta en un hueco ancho (dos columnas) y en huecos estrechos (una columna): container query.</p>
                     <article class="card">
-                        <span class="card__media" aria-hidden="true"></span>
+                        <img class="card__media" src="img/helldivers-2.jpg" alt="Cosplay de Helldivers con armadura negra y amarilla" width="960" height="730">
                         <header class="card__heading">
                             <h4 class="card__title">HELLDIVERS 2</h4>
                             <p class="card__rating">4.7 / 5</p>
@@ -318,15 +322,15 @@
 
                 <section class="o-stack">
                     <h3>Bloque de compra</h3>
-                    <article class="purchase">
+                    <section class="purchase" aria-label="Ejemplo de precio y tienda">
                         <p class="purchase__price">39,99 € <span class="purchase__store">en Steam</span></p>
                         <button class="button button--primary button--forward" type="button">Jugar en Steam</button>
-                    </article>
+                    </section>
                 </section>
 
                 <section class="o-stack">
                     <h3>Dialog</h3>
-                    <p>Se abre con «Sobre el Proyecto» en la cabecera.</p>
+                    <p><button class="button button--secondary" type="button" data-dialog-theme="dark">Abrir «Sobre el Proyecto»</button></p>
                 </section>
             </section>
         </main>

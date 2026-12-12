@@ -57,7 +57,30 @@
         "Crossplay total habilitado entre jugadores de PC y consola.",
         "Matchmaking rápido adaptado a partidas casuales o coordinadas."
       ],
-      "portada": "img/helldivers-2.jpg"
+      "portada": "img/helldivers-2.jpg",
+      "portadaAlt": "Cosplay de Helldivers con armadura negra y amarilla",
+      "portadaAncho": 960,
+      "portadaAlto": 730,
+      "miniportadas": [
+        {
+          "src": "img/helldivers-2-galeria-01.jpg",
+          "alt": "Vista lateral del cosplay de Helldivers en el escenario",
+          "ancho": 330,
+          "alto": 220
+        },
+        {
+          "src": "img/helldivers-2-galeria-02.jpg",
+          "alt": "Cosplay de Helldivers de tres cuartos con hombreras doradas",
+          "ancho": 330,
+          "alto": 220
+        },
+        {
+          "src": "img/helldivers-2-galeria-03.jpg",
+          "alt": "Vista frontal del casco y la armadura del cosplay de Helldivers",
+          "ancho": 330,
+          "alto": 220
+        }
+      ]
     },
     {
       "id": "hades",

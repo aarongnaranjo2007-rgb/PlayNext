@@ -6,7 +6,7 @@
   --button-fg: var(--color-on-primary);
   --button-border: var(--color-primary);
   --button-min-height: 3.5rem;
-  --button-border-width: 0.0625rem;
+  --button-border-width: var(--border-width);
 
   display: inline-flex;
   align-items: center;
@@ -25,7 +25,8 @@
   cursor: pointer;
 
   @media (prefers-reduced-motion: no-preference) {
-    transition: background-color 150ms ease, box-shadow 150ms ease;
+    transition: background-color var(--transition-short) ease,
+      box-shadow var(--transition-short) ease;
   }
 
   &:hover {

@@ -71,6 +71,14 @@
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
   --radius-full: 625rem;
+
+  --control-min-height: 2.75rem;
+  --checkbox-size: 1.25rem;
+  --border-width: 0.0625rem;
+  --border-width-strong: 0.125rem;
+  --focus-ring-width: 0.1875rem;
+  --focus-ring-offset: 0.125rem;
+  --transition-short: 150ms;
 }
 :root {
   --font-family: "Plus Jakarta Sans", system-ui, sans-serif;

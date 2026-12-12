@@ -36,8 +36,8 @@
   }
 
   &__checkbox {
-    inline-size: 1.25rem;
-    block-size: 1.25rem;
+    inline-size: var(--checkbox-size);
+    block-size: var(--checkbox-size);
     margin: 0;
     accent-color: var(--color-primary);
   }

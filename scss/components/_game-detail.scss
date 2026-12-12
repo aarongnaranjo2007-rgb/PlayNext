@@ -36,6 +36,10 @@
     gap: var(--spacing-4);
   }
 
+  &__fallback {
+    grid-area: summary;
+  }
+
   &__heading,
   &__tags {
     display: flex;
@@ -56,14 +60,33 @@
 
   &__gallery {
     grid-area: gallery;
+    display: grid;
+    gap: var(--spacing-4);
     margin: 0;
   }
 
-  &__cover {
+  &__cover,
+  &__thumbnail {
     display: block;
-    aspect-ratio: 16 / 9;
+    inline-size: 100%;
+    height: auto;
+    object-fit: cover;
     border-radius: var(--radius-md);
     background-color: var(--color-secondary-container);
+  }
+
+  &__cover {
+    aspect-ratio: 16 / 9;
+  }
+
+  &__thumbnails {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-3);
+  }
+
+  &__thumbnail {
+    aspect-ratio: 2 / 1;
   }
 
   &__technical,

@@ -1,13 +1,11 @@
 .purchase {
-  --purchase-border-width: 0.0625rem;
-
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--spacing-6);
   margin-right: auto;
   padding: var(--spacing-4) var(--spacing-6);
-  border: var(--purchase-border-width) solid var(--color-outline-variant);
+  border: var(--border-width) solid var(--color-outline-variant);
   border-radius: var(--radius-md);
   background-color: var(--color-surface-container);
 

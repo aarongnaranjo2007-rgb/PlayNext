@@ -11,9 +11,13 @@
     </head>
     <body>
         <header class="header">
-            <a class="header__brand" href="index.html">PlayNext</a>
+            <a class="header__brand" href="index.html">
+                <img class="header__logo header__logo--light" src="img/playnext-logo-light.svg" alt="" width="40" height="40">
+                <img class="header__logo header__logo--dark" src="img/playnext-logo-dark.svg" alt="" width="40" height="40">
+                PlayNext
+            </a>
             <nav class="header__nav" aria-label="Principal">
-                <ul class="header__list" role="list">
+                <ul class="header__list">
                     <li><a class="header__link" href="catalogo.html">Explorar Catálogo</a></li>
                     <li><a class="header__link" href="registro.html">Registro</a></li>
                     <li><a class="header__link" href="contacto.html">Contacto</a></li>
@@ -25,6 +29,7 @@
         <main class="game-detail o-container o-stack o-stack--lg">
             <p class="alert" id="estado-ficha" role="status"></p>
             <article class="game-detail__info" id="ficha">
+                <h1 class="game-detail__fallback">Ficha del juego</h1>
             </article>
             <section class="related">
                 <h2>Juegos parecidos</h2>
