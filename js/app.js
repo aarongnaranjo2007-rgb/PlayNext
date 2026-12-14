@@ -7,6 +7,7 @@ import { vistaRecomendacion } from "./vistas/recomendacion.js";
 import { vistaRegistro } from "./vistas/registro.js";
 import { vistaContacto } from "./vistas/contacto.js";
 import { vistaAcceso } from "./vistas/acceso.js";
+import { vistaMiCuenta } from "./vistas/mi-cuenta.js";
 import { vistaNoEncontrada } from "./vistas/no-encontrada.js";
 import { iniciarModal, pintarSesion } from "./ui.js";
 import { obtenerTexto } from "./almacen.js";
@@ -66,6 +67,10 @@ function registrarRutas() {
   router.registrar("#/registro", vistaRegistro, { nombre: "registro" });
   router.registrar("#/contacto", vistaContacto, { nombre: "contacto" });
   router.registrar("#/acceso", vistaAcceso, { nombre: "acceso" });
+  router.registrar("#/mi-cuenta", vistaMiCuenta, {
+    nombre: "mi-cuenta",
+    requiereSesion: true,
+  });
   router.registrar("#/404", vistaNoEncontrada, { nombre: "no-encontrada" });
 }
 

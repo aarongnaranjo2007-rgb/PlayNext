@@ -55,7 +55,7 @@ export function crearTarjeta(juego, generos) {
   const enlace = document.createElement("a");
   enlace.textContent = "Ver detalles";
   const esSpa = document.querySelector("#app") !== null;
-  enlace.href = esSpa ? "#/juego/" + juego.id : "ficha.html?id=" + juego.id;
+  enlace.href = esSpa ? "#/juego/" + juego.id : "index.html#/juego/" + juego.id;
 
   const portada = crearPortada(juego, "card__thumbnail");
   if (portada) {
@@ -403,7 +403,7 @@ function vaciarFormulario(formulario) {
   }
 }
 
-export function pintarUsuarios(usuarios, idSesion) {
+export function pintarUsuarios(usuarios) {
   const lista = document.querySelector("#lista-usuarios");
   if (!lista) {
     return;
@@ -424,23 +424,7 @@ export function pintarUsuarios(usuarios, idSesion) {
       "p",
       usuario.usuario + " · " + usuario.correo + " · " + usuario.nacimiento,
     );
-
     item.appendChild(datos);
-
-    if (String(usuario.id) === String(idSesion)) {
-      const editar = crearElemento("button", "Editar");
-      editar.type = "button";
-      editar.dataset.accion = "editar";
-      editar.dataset.id = usuario.id;
-
-      const borrar = crearElemento("button", "Borrar");
-      borrar.type = "button";
-      borrar.dataset.accion = "borrar";
-      borrar.dataset.id = usuario.id;
-
-      item.appendChild(editar);
-      item.appendChild(borrar);
-    }
     lista.appendChild(item);
   }
 }
@@ -693,13 +677,9 @@ export function pintarSesion(sesion, alCerrar) {
   if (sesion === null) {
     const enlace = crearElemento("a", "Acceder");
     enlace.className = "header__link";
-    enlace.href = esSpa ? "#/acceso" : "acceso.html";
+    enlace.href = esSpa ? "#/acceso" : "index.html#/acceso";
     enlace.dataset.ruta = "#/acceso";
-    if (
-      esSpa
-        ? location.hash === "#/acceso"
-        : location.pathname.endsWith("/acceso.html")
-    ) {
+    if (esSpa && location.hash === "#/acceso") {
       enlace.setAttribute("aria-current", "page");
     }
     zona.appendChild(enlace);
@@ -708,10 +688,18 @@ export function pintarSesion(sesion, alCerrar) {
 
   const saludo = crearElemento("span", "Hola, " + sesion.usuario + " ");
 
+  const miCuenta = crearElemento("a", "Mi cuenta");
+  miCuenta.className = "header__link";
+  miCuenta.href = esSpa ? "#/mi-cuenta" : "index.html#/mi-cuenta";
+  miCuenta.dataset.ruta = "#/mi-cuenta";
+  if (esSpa && location.hash === "#/mi-cuenta") {
+    miCuenta.setAttribute("aria-current", "page");
+  }
+
   const boton = crearElemento("button", "Cerrar sesión");
   boton.className = "header__link";
   boton.type = "button";
   boton.addEventListener("click", alCerrar);
 
-  zona.append(saludo, boton);
+  zona.append(saludo, miCuenta, boton);
 }

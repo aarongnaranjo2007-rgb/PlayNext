@@ -182,7 +182,7 @@ function pintarJuego(contenedor, juego, preferencias, generos, agotado) {
     <nav class="recommendation__actions" aria-label="Acciones de la recomendación">
       <a class="button button--secondary recommendation__back" href="#/preferencias">Modificar mis filtros</a>
       <button class="button button--secondary" type="button" id="otro-juego"${disabled}>Probar con otro juego</button>
-      <a class="button button--primary" href="#/juego/${juego.id}">Ver detalles del juego</a>
+      <a class="button button--primary" href="#/juego/${juego.id}?desde=recomendacion">Ver detalles del juego</a>
     </nav>
   `;
 }

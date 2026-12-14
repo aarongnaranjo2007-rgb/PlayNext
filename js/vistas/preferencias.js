@@ -163,6 +163,7 @@ export const vistaPreferencias = {
           <p class="preferences__actions">
             <button class="button button--primary" type="submit">Ver recomendación</button>
             <button class="preferences__reset" type="reset">Restablecer filtros</button>
+            <a class="button button--secondary" href="#/">Cancelar</a>
           </p>
         </form>
       </section>

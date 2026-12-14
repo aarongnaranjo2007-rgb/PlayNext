@@ -1,23 +1,6 @@
-﻿import {
-  esDemoPublica,
-  crear,
-  obtenerTodos,
-  obtenerPorId,
-  actualizar,
-  borrar,
-} from "../almacen.js";
-import {
-  iniciarFormulario,
-  leerUsuario,
-  pintarUsuarios,
-  iniciarCancelar,
-  iniciarLista,
-  confirmarBorrado,
-  rellenarUsuario,
-  vaciarSiEditando,
-} from "../ui.js";
+﻿import { esDemoPublica, crear, obtenerTodos } from "../almacen.js";
+import { iniciarFormulario, leerUsuario, pintarUsuarios, iniciarCancelar } from "../ui.js";
 import { reglasRegistro } from "../validacion.js";
-import { leerSesion, borrarSesion } from "../sesion.js";
 
 function desactivarFormulario(formulario) {
   if (!formulario) {
@@ -39,14 +22,13 @@ async function cargarUsuarios() {
     return;
   }
 
-  estado.textContent = "Cargando usuarios…";
+  estado.textContent = "Cargando usuarios.";
   try {
     const usuarios = await obtenerTodos("usuarios");
     if (!document.querySelector("#lista-usuarios")) {
       return;
     }
-    const sesion = leerSesion();
-    pintarUsuarios(usuarios, sesion === null ? null : sesion.id);
+    pintarUsuarios(usuarios);
     estado.textContent = "";
   } catch {
     if (document.querySelector("#estado-usuarios")) {
@@ -129,11 +111,7 @@ export const vistaRegistro = {
       aviso.textContent = "";
       const usuario = leerUsuario(form);
       try {
-        if (usuario.id) {
-          await actualizar("usuarios", usuario.id, usuario);
-        } else {
-          await crear("usuarios", usuario);
-        }
+        await crear("usuarios", usuario);
         cargarUsuarios();
         return true;
       } catch {
@@ -144,44 +122,6 @@ export const vistaRegistro = {
     });
 
     iniciarCancelar("form-registro", "cancelar");
-
-    iniciarLista("lista-usuarios", async (accion, id) => {
-      const sesion = leerSesion();
-      if (sesion === null || String(sesion.id) !== id) {
-        return;
-      }
-      const estado = document.querySelector("#estado-usuarios");
-      if (accion === "editar") {
-        try {
-          const usuario = await obtenerPorId("usuarios", id);
-          if (document.querySelector("#form-registro")) {
-            rellenarUsuario(usuario);
-          }
-        } catch {
-          if (estado) {
-            estado.textContent =
-              "No se ha podido cargar el usuario. Inténtalo más tarde.";
-          }
-        }
-      }
-      if (
-        accion === "borrar" &&
-        confirmarBorrado("¿Seguro que quieres borrar este usuario?")
-      ) {
-        try {
-          await borrar("usuarios", id);
-          vaciarSiEditando("form-registro", String(id));
-          borrarSesion();
-          window.dispatchEvent(new Event("sesion-actualizada"));
-        } catch {
-          if (estado) {
-            estado.textContent =
-              "No se ha podido borrar el usuario. Inténtalo más tarde.";
-          }
-        }
-      }
-    });
-
     await cargarUsuarios();
   },
 };

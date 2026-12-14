@@ -37,7 +37,13 @@ async function cargarFicha(id) {
 export const vistaFicha = {
   titulo: "Ficha del juego",
 
-  render() {
+  render({ consulta }) {
+    const desdeRecomendacion = consulta && consulta.get("desde") === "recomendacion";
+    const volverHref = desdeRecomendacion ? "#/recomendacion" : "#/catalogo";
+    const volverTexto = desdeRecomendacion
+      ? "Volver a la recomendación"
+      : "Volver al catálogo";
+
     return `
       <section class="game-detail o-container o-stack o-stack--lg">
         <p class="alert" id="estado-ficha" role="status"></p>
@@ -49,7 +55,7 @@ export const vistaFicha = {
           <ul class="related__list o-grid" role="list" id="lista-parecidos"></ul>
         </section>
         <nav aria-label="Acciones de la ficha">
-          <a class="button button--secondary button--back" href="#/catalogo">Volver al catálogo</a>
+          <a class="button button--secondary button--back" href="${volverHref}">${volverTexto}</a>
         </nav>
       </section>
     `;
