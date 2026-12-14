@@ -54,7 +54,8 @@ export function crearTarjeta(juego, generos) {
 
   const enlace = document.createElement("a");
   enlace.textContent = "Ver detalles";
-  enlace.href = "ficha.html?id=" + juego.id;
+  const esSpa = document.querySelector("#app") !== null;
+  enlace.href = esSpa ? "#/juego/" + juego.id : "ficha.html?id=" + juego.id;
 
   const portada = crearPortada(juego, "card__thumbnail");
   if (portada) {

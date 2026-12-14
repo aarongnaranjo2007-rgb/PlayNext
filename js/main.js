@@ -32,6 +32,7 @@ import {
   pintarSesion,
 } from "./ui.js";
 import { reglasRegistro, reglasContacto, reglasAcceso } from "./validacion.js";
+import { leerSesion, guardarSesion, borrarSesion } from "./sesion.js";
 
 iniciarModal(cargarAyuda);
 
@@ -66,6 +67,7 @@ iniciarFormulario("form-contacto", reglasContacto, async (formulario) => {
   }
 });
 rellenarContacto();
+
 
 iniciarContador("mensaje", "contador-mensaje");
 
@@ -249,13 +251,10 @@ iniciarFormulario("form-acceso", reglasAcceso, async (formulario) => {
       aviso.textContent = "Usuario o correo incorrectos.";
       return false;
     }
-    sessionStorage.setItem(
-      "sesion",
-      JSON.stringify({
-        id: encontrados[0].id,
-        usuario: encontrados[0].usuario,
-      }),
-    );
+    guardarSesion({
+      id: encontrados[0].id,
+      usuario: encontrados[0].usuario,
+    });
     actualizarSesion();
     aviso.className = "alert alert--success";
     aviso.setAttribute("role", "status");
@@ -268,17 +267,9 @@ iniciarFormulario("form-acceso", reglasAcceso, async (formulario) => {
   }
 });
 
-function leerSesion() {
-  const texto = sessionStorage.getItem("sesion");
-  if (texto === null) {
-    return null;
-  }
-  return JSON.parse(texto);
-}
-
 function cerrarSesion() {
   const sesion = leerSesion();
-  sessionStorage.removeItem("sesion");
+  borrarSesion();
   if (sesion !== null) {
     vaciarSiEditando("form-registro", String(sesion.id));
   }
