@@ -776,6 +776,9 @@
     gap: var(--spacing-3);
     text-align: start;
   }
+  .preferences__group[hidden] {
+    display: none;
+  }
   .preferences__mode {
     --preferences-option-min: 8rem;
     display: grid;

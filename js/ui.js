@@ -626,6 +626,12 @@ export function rellenarContacto() {
   }
 }
 
+function leerValoresMultiples(formulario, nombre) {
+  return Array.from(formulario.querySelectorAll(`[name="${nombre}"]:checked`)).map(
+    (campo) => campo.value,
+  );
+}
+
 export function iniciarFiltro(idFormulario, alCambiar) {
   const formulario = document.querySelector("#" + idFormulario);
   if (!formulario) {
@@ -637,6 +643,10 @@ export function iniciarFiltro(idFormulario, alCambiar) {
       texto: formulario.elements.busqueda.value.trim(),
       tiempo: formulario.elements.tiempo.value,
       orden: formulario.elements.orden.value,
+      modos: leerValoresMultiples(formulario, "modo"),
+      jugadores: formulario.elements.jugadores.value.trim(),
+      plataformas: leerValoresMultiples(formulario, "plataforma"),
+      generos: leerValoresMultiples(formulario, "genero"),
     });
   };
 

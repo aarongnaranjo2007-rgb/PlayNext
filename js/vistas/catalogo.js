@@ -1,12 +1,64 @@
 ﻿import { obtenerTodos } from "../almacen.js";
 import { iniciarFiltro, pintarListado, pintarContador } from "../ui.js";
 
+let peticionActual = 0;
+
+function leerJugadores(valor) {
+  if (valor === "") {
+    return null;
+  }
+  const numero = Number(valor);
+  if (!Number.isInteger(numero) || numero < 1 || numero > 8) {
+    return null;
+  }
+  return numero;
+}
+
+function coincideFiltros(juego, filtros) {
+  if (
+    filtros.modos.length > 0 &&
+    !filtros.modos.some((modo) => juego.modalidad.includes(modo))
+  ) {
+    return false;
+  }
+
+  if (filtros.jugadores !== null) {
+    if (
+      filtros.jugadores < juego.jugadoresMin ||
+      filtros.jugadores > juego.jugadoresMax
+    ) {
+      return false;
+    }
+  }
+
+  if (
+    filtros.plataformas.length > 0 &&
+    !filtros.plataformas.some((plataforma) =>
+      juego.plataformas.includes(plataforma),
+    )
+  ) {
+    return false;
+  }
+
+  if (
+    filtros.generos.length > 0 &&
+    !filtros.generos.some((genero) => juego.generoIds.includes(genero))
+  ) {
+    return false;
+  }
+
+  return true;
+}
+
 async function cargarCatalogo(filtros) {
   const estado = document.querySelector("#estado-juegos");
   const lista = document.querySelector("#listado-juegos");
   if (!estado || !lista) {
     return;
   }
+
+  peticionActual += 1;
+  const peticion = peticionActual;
 
   estado.textContent = "Cargando catálogo...";
   const parametros = new URLSearchParams();
@@ -20,23 +72,38 @@ async function cargarCatalogo(filtros) {
   parametros.set("_order", filtros.orden === "valoracion" ? "desc" : "asc");
 
   try {
-    const juegos = await obtenerTodos("juegos", parametros);
-    const generos = await obtenerTodos("generos");
-    if (!document.querySelector("#listado-juegos")) {
+    const [juegos, generos] = await Promise.all([
+      obtenerTodos("juegos", parametros),
+      obtenerTodos("generos"),
+    ]);
+
+    if (peticion !== peticionActual || !document.querySelector("#listado-juegos")) {
       return;
     }
-    pintarListado(juegos, generos);
-    pintarContador(juegos.length);
-    if (juegos.length === 0) {
+
+    const jugadores = leerJugadores(filtros.jugadores || "");
+    const juegosFiltrados = juegos.filter((juego) =>
+      coincideFiltros(juego, {
+        modos: filtros.modos || [],
+        jugadores,
+        plataformas: filtros.plataformas || [],
+        generos: filtros.generos || [],
+      }),
+    );
+
+    pintarListado(juegosFiltrados, generos);
+    pintarContador(juegosFiltrados.length);
+    if (juegosFiltrados.length === 0) {
       estado.textContent = "No hay juegos que cumplan estos filtros.";
     } else {
       estado.textContent = "";
     }
   } catch {
-    if (document.querySelector("#estado-juegos")) {
-      estado.textContent =
-        "No se ha podido conectar con el servidor. Inténtalo más tarde.";
+    if (peticion !== peticionActual || !document.querySelector("#estado-juegos")) {
+      return;
     }
+    estado.textContent =
+      "No se ha podido conectar con el servidor. Inténtalo más tarde.";
   }
 }
 
@@ -124,6 +191,14 @@ export const vistaCatalogo = {
 
   async iniciar() {
     iniciarFiltro("filtro", cargarCatalogo);
-    await cargarCatalogo({ texto: "", tiempo: "cualquiera", orden: "valoracion" });
+    await cargarCatalogo({
+      texto: "",
+      tiempo: "cualquiera",
+      orden: "valoracion",
+      modos: [],
+      jugadores: "",
+      plataformas: [],
+      generos: [],
+    });
   },
 };

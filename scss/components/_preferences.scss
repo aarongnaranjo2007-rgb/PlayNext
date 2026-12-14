@@ -13,6 +13,10 @@
   gap: var(--spacing-3);
   text-align: start;
 
+  &__group[hidden] {
+    display: none;
+  }
+
   &__mode {
     --preferences-option-min: 8rem;
 

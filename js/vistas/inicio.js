@@ -13,8 +13,8 @@
 
         <p class="hero__label">O entra directamente</p>
         <ul class="hero__quick-access" role="list">
-          <li><a class="button button--secondary" href="#/preferencias">Jugar solo</a></li>
-          <li><a class="button button--secondary" href="#/preferencias">Jugar con amigos</a></li>
+          <li><a class="button button--secondary" href="#/preferencias?modo=solo">Jugar solo</a></li>
+          <li><a class="button button--secondary" href="#/preferencias?modo=grupo">Jugar con amigos</a></li>
         </ul>
       </section>
     `;
