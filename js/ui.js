@@ -1,4 +1,4 @@
-import { validarObligatorio } from "./validacion.js";
+import { validarObligatorio, validarEmail } from "./validacion.js";
 
 function nombresGeneros(juego, generos) {
   const nombres = juego.generoIds.map((id) => {
@@ -596,6 +596,19 @@ export function recordarContacto(formulario) {
   guardarCookie("contactoEmail", campos.email.value.trim(), 30);
 }
 
+export function recordarCorreoContacto(formulario){
+  const correo = formulario.elements.email.value
+
+  if (correo === ""){
+    guardarCookie("contactoEmail", "", -1);
+    return;
+  }
+  if (validarEmail(correo)=== null){
+    guardarCookie("contactoEmail", correo, 30);
+  }
+  
+}
+
 export function rellenarContacto() {
   const formulario = document.querySelector("#form-contacto");
   if (!formulario) {
@@ -664,12 +677,18 @@ export function pintarSesion(sesion, alCerrar) {
     return;
   }
   zona.textContent = "";
+  const esSpa = document.querySelector("#app") !== null;
 
   if (sesion === null) {
     const enlace = crearElemento("a", "Acceder");
     enlace.className = "header__link";
-    enlace.href = "acceso.html";
-    if (location.pathname.endsWith("/acceso.html")) {
+    enlace.href = esSpa ? "#/acceso" : "acceso.html";
+    enlace.dataset.ruta = "#/acceso";
+    if (
+      esSpa
+        ? location.hash === "#/acceso"
+        : location.pathname.endsWith("/acceso.html")
+    ) {
       enlace.setAttribute("aria-current", "page");
     }
     zona.appendChild(enlace);
