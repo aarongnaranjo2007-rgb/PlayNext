@@ -12,6 +12,10 @@ body {
   font-weight: var(--font-weight-regular);
 }
 
+#app:focus {
+  outline: none;
+}
+
 h1 {
   font-size: var(--typography-display-size);
   line-height: var(--typography-display-line-height);
